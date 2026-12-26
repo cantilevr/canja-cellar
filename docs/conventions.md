@@ -101,8 +101,8 @@ check of the ruleset once it exists; a patch on every merge into the integration
   its `e2e` job builds the app and runs Playwright against it, on an arm64 runner
   (`ubuntu-24.04-arm`), as Console's, for the API's arm64 image: it logs in to GHCR, starts the API
   with `pnpm e2e:up` (see `patterns/testing.md`), and prints its containers' logs when a step fails.
-  Both jobs install the `@cantilevr` packages from GitHub Packages with `PACKAGES_READ_TOKEN`, a
-  repository secret holding a `read:packages` token, which also pulls the API's image.
+  Both jobs install the `@cantilevr` packages from GitHub Packages with `PACKAGES_READ_TOKEN`, an
+  organisation secret holding a `read:packages` token, which also pulls the API's image.
 - `.githooks/pre-commit` runs the `check` job's format check, lint, type check and Vitest before every
   commit, on the whole repo as the commit would hold it: the staged content, copied to a temporary
   folder. It refuses the commit when one fails or when the installed dependencies are out of date, and
