@@ -39,7 +39,7 @@ src/
     observability/            the log lines, the request's id, a failure a page shows without (reportFailure: its line and its event in Sentry), Sentry's settings, SentryInit and the browser's Sentry, loaded by it
     preview/                  a link preview's image: a photo or a logo fetched and drawn with sharp on the muted background, as a PNG (see search.md)
     security/                 the Content Security Policy and its nonce, for the proxy (see conventions.md)
-  ui/                         shadcn's components and lume-cellar's own on them; the only place with HTML and classes
+  ui/                         shadcn's components and canja-cellar's own on them; the only place with HTML and classes
 ```
 
 A feature holds what it needs, each part in a folder of its own when it has one:
@@ -47,7 +47,7 @@ A feature holds what it needs, each part in a folder of its own when it has one:
 | In a feature | Holds |
 |---|---|
 | `index.ts` | What `app/` and other features import from it; nothing else is imported from outside |
-| `model/` | lume-cellar's own types for what the feature shows, and pure functions on them: `shop`'s `Seller`, `catalogue`'s `Wine`; `wine`'s `productOf`, the wine as schema.org's `Product`. The contract between `api/` and `components/`; it imports only models |
+| `model/` | canja-cellar's own types for what the feature shows, and pure functions on them: `shop`'s `Seller`, `catalogue`'s `Wine`; `wine`'s `productOf`, the wine as schema.org's `Product`. The contract between `api/` and `components/`; it imports only models |
 | `api/` | One file per call to the API, on the server, mapping its answer into the feature's model: `shop`'s `get-seller.ts`, `catalogue`'s `list-wines.ts`, `wine`'s `get-wine.ts`, `cart`'s `list-wines-by-ids.ts` |
 | `components/` | Its components, made of `ui/`'s and its own, taking models, never the API's types: `SellerHeader`, `WineCard`, `WineFilters`, `OfferRow`, `CartLine`...; and the helpers its components use, which aren't components: `catalogue`'s `place.ts`, the place `MoreWines` keeps for a back; `wine`'s `offer-size.ts`, a format's size, which `OfferRow` and the link preview's description, at the feature's root, both write, and `cart`'s lines and message, through `wine`'s `index.ts`, in the language they're given |
 | `messages/` | Its words, `pt.json` and `en.json`, exported by its `index.ts` for `app/i18n.ts`, under the feature's name (see language.md) |
@@ -85,7 +85,7 @@ A feature holds what it needs, each part in a folder of its own when it has one:
   reads nothing, and the header has no cart.
 - A page, and a feature's component, are made of components, `ui/`'s, their feature's own and other
   features' exported ones, with no HTML elements and no `className` or `style`, as in Console (see
-  `conventions.md`, Rules lint enforces). `ui/` takes every value from `lume-tokens`: its variables,
+  `conventions.md`, Rules lint enforces). `ui/` takes every value from `canja-tokens`: its variables,
   set on `:root` outside Tailwind's layers, which Tailwind's utilities read; the breakpoints, from its
   Tailwind plugin, `@plugin "@cantilevr/lume-tokens/tailwind"` in `ui/index.css`, since Tailwind
   writes `md:` when it compiles and reads no variable there; and an image's `sizes`, from its
@@ -104,10 +104,10 @@ A feature holds what it needs, each part in a folder of its own when it has one:
   draws the page (see `pages/not-found.md`).
 - Designed for phones first, since buyers arrive from a link on WhatsApp; desktops get the same
   pages, wider. Controls are 44px high on touch and 36px with a mouse, as in Console: `ui/`'s
-  controls take `--control-height`, which lume-tokens sets to 44px under `(pointer: coarse)`, with no
+  controls take `--control-height`, which canja-tokens sets to 44px under `(pointer: coarse)`, with no
   JavaScript.
 - The seller leads: their logo and name head every page. The footer is small: "Made with lume",
-  linking to lume's site, `https://lumeserve.com/pt/` or `/en/`; "Privacy", linking to lume's privacy
+  linking to Canja's site, `https://lumeserve.com/pt/` or `/en/`; "Privacy", linking to Canja's privacy
   policy, `https://lumeserve.com/pt/privacy` or `/en/privacy`, each in the page's language; and the
   legal notice that alcohol isn't sold to minors.
 
@@ -115,7 +115,7 @@ A feature holds what it needs, each part in a folder of its own when it has one:
 |---|---|
 | `SiteHeader`, `SiteFooter` | The bar on every page: the seller's identity on the left, the cart and, when the seller has two languages, the language on the right; the footer with "Made with lume", "Privacy" and the notice on minors. The cart is a link to `/{address}/cart`, keeping `?lang=`, styled as an outline button, lucide's `ShoppingCart` alone on phones and "Cart" beside it from `md`, with a badge of the count, hidden from screen readers, "99+" above 99, and none at 0 or when it can't be read; its name says the count as the badge shows it, "Cart, 6", "Cart, 99+", so the visible text is in the name (WCAG 2.5.3), or "Cart" alone without one. There's none for a seller without WhatsApp |
 | `LanguageSwitch` | The page's languages as plain links in a `<nav>`, `rel="nofollow"`, the page's own marked with `aria-current`, `--control-height` high: the header's `PT` and `EN` (see `language.md`) |
-| `ShopPage` | A seller's page: the header, the page's own content in the column, Tailwind's own `max-w-6xl` as the design has it, not a lume-tokens value, and the footer at the bottom |
+| `ShopPage` | A seller's page: the header, the page's own content in the column, Tailwind's own `max-w-6xl` as the design has it, not a canja-tokens value, and the footer at the bottom |
 | `SellerMark` | The seller's logo, through `next/image`, or their initials without one, as Console's `initialsOf` makes them; drawn on the server, so it shows without JavaScript, which shadcn's `Avatar` needs |
 | `PageIntro` | A page's title, with an action beside it, or under it on phones: the catalogue's `SellerIntro` |
 | `LoadMore` | The end of a list that loads more as the buyer scrolls, centred under it: it watches its own place with an `IntersectionObserver`, 600px ahead of the screen, and shows a `Spinner` while loading, in a `status` region that's always there, so its label is heard, or a failed load's line, an `alert`, with "Try again", an outline `Button`, which keeps focus at the list's end as it goes; watching afresh for each cursor, so its first report says where the end is now, and staying once the list is whole, so focus on it isn't lost. A Client Component. The catalogue's `MoreWines` is made of it |

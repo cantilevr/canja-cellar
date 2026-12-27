@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Commits a lume-cellar version to lume-infra's integration branch of the same name, creating that branch
-# from main if lume-infra has none (doc-6, Until staging exists).
-# Usage: record-version.sh <lume-infra checkout> <branch> <version> <title>, the title being the pull
+# Commits a canja-cellar version to canja-infra's integration branch of the same name, creating that branch
+# from main if canja-infra has none (doc-6, Until staging exists).
+# Usage: record-version.sh <canja-infra checkout> <branch> <version> <title>, the title being the pull
 # request's, or on a rebuild its head commit's subject.
-# Run in a checkout whose git identity is lume-bot and whose origin it can push to.
+# Run in a checkout whose git identity is canja-bot and whose origin it can push to.
 set -euo pipefail
 
-infra=${1:?lume-infra checkout}
+infra=${1:?canja-infra checkout}
 branch=${2:?branch}
 version=${3:?version}
 title=${4:?title}
 
-values=environments/production/lume-cellar/values.yaml
-task=$(grep -oE '^LUME-[0-9]+' <<< "$title") || { echo "no task in the title: $title" >&2; exit 1; }
-subject="$task: record lume-cellar $version"
+values=environments/production/canja-cellar/values.yaml
+task=$(grep -oE '^CANJA-[0-9]+' <<< "$title") || { echo "no task in the title: $title" >&2; exit 1; }
+subject="$task: record canja-cellar $version"
 
 cd "$infra"
 for attempt in 1 2 3 4 5; do
@@ -28,13 +28,13 @@ for attempt in 1 2 3 4 5; do
   # A failed run re-run after a later merge must not take production back to its older version.
   recorded=$(yq '.image.tag' "$values")
   if [[ $recorded =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && $recorded != "$version" && $(printf '%s\n' "$recorded" "$version" | sort -V | tail -n 1) == "$recorded" ]]; then
-    echo "$branch already records lume-cellar $recorded, later than $version"
+    echo "$branch already records canja-cellar $recorded, later than $version"
     exit 0
   fi
   sed -i -E "/^image:/,/^[^ ]/ s/^(  tag: ).*/\1$version/" "$values"
   [[ $(yq '.image.tag' "$values") == "$version" ]] || { echo "$values has no image.tag to set" >&2; exit 1; }
   if git diff --quiet; then
-    echo "$branch already records lume-cellar $version"
+    echo "$branch already records canja-cellar $version"
     exit 0
   fi
   git commit --quiet --no-verify -m "$subject" -- "$values"
@@ -44,5 +44,5 @@ for attempt in 1 2 3 4 5; do
   fi
   sleep $((attempt * 5))
 done
-echo "couldn't push lume-cellar $version to lume-infra's $branch" >&2
+echo "couldn't push canja-cellar $version to canja-infra's $branch" >&2
 exit 1

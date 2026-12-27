@@ -29,7 +29,7 @@ has claimed is a 404 `cellar.seller.not_found`, so `/quinta-x` shows the catalog
 page, which the not-found tests open.
 
 A test that needs a seller asks for the `seller` fixture, `e2e/support/seed.ts`, which seeds one of
-its own through the API: `lume-cli`'s `lume invite` with the test admin key gives an owner an
+its own through the API: `canja-cli`'s `lume invite` with the test admin key gives an owner an
 account with Cellar on; their sign-in link, read from Mailpit, opens a session; and with it the
 fixture calls the API as Console does, claiming an address, `e2e-` and a random suffix, and giving
 the seller WhatsApp, the catalogue's main state, then adding, publishing and unpublishing the wines

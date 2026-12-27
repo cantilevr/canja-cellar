@@ -11,7 +11,7 @@ fail() {
   exit 1
 }
 
-if [[ ! $branch =~ ^[^/]+/[^/]+$ || $branch == refs/* || $branch == lume-* || $branch == renovate/* ]]; then
+if [[ ! $branch =~ ^[^/]+/[^/]+$ || $branch == refs/* || $branch == canja-* || $branch == renovate/* ]]; then
   fail "$branch is not an integration branch: give one named <a>/<b>, never main, a task branch or a Renovate branch"
 fi
 

@@ -1,7 +1,7 @@
 # Conventions
 
 The tools, what lint enforces, what review keeps, when a comment is written, CI, Renovate and
-deploys. They follow `lume-console`'s, except where a server-rendered, public app differs.
+deploys. They follow `canja-console`'s, except where a server-rendered, public app differs.
 
 ## Tools
 
@@ -28,7 +28,7 @@ themselves still come from Renovate.
 ## Rules lint enforces
 
 Console's code style and rules (its `docs/conventions.md`, Code style), in `eslint.config.js`, with
-what lume-cellar's layout changes (see `patterns/layout.md`):
+what canja-cellar's layout changes (see `patterns/layout.md`):
 
 - **Boundaries** (`eslint-plugin-boundaries`); a file outside `app/`, `features/`, `platform/` and
   `ui/` is refused, except `src/proxy.ts` and `src/instrumentation.ts`, which Next.js needs there:
@@ -128,10 +128,10 @@ Console's are.
 
 | Environment | Address | Built from | API |
 |---|---|---|---|
-| Production | `cellar.lumeserve.com` | The version `lume-infra` names in `environments/production/lume-cellar/values.yaml`, an image built on a merge into the integration branch (doc-6, Versions); `main` is never built | `lume-api`'s service inside the cluster |
+| Production | `cellar.lumeserve.com` | The version `canja-infra` names in `environments/production/canja-cellar/values.yaml`, an image built on a merge into the integration branch (doc-6, Versions); `main` is never built | `canja-api`'s service inside the cluster |
 
 - An image, Next.js's `standalone` output on Node, built by CI and pushed to GitHub's registry;
-  `lume-infra` runs it on the cluster with its own Helm chart, `charts/lume-cellar`, behind the
+  `canja-infra` runs it on the cluster with its own Helm chart, `charts/lume-cellar`, behind the
   Cloudflare Tunnel, as it does the API.
 - The `Dockerfile` installs and builds inside Docker, on `node:26-slim`, with pnpm from Corepack as
   `package.json` names it; Node 26 ships no Corepack, so the `Dockerfile` installs it from npm, at a
@@ -149,14 +149,14 @@ Console's are.
 - Each merge into the integration branch is a version, as Console's (doc-6, Versions): a patch on
   every merge, 0.1.0 first, computed by `scripts/version.sh`. `version.yml` comments the version a
   pull request releases; `release.yml`, once it merges, builds the arm64 image on an arm64 runner,
-  pushes it to `ghcr.io/cantilevr/lume-cellar` tagged with the version and the commit SHA, and only
+  pushes it to `ghcr.io/cantilevr/canja-cellar` tagged with the version and the commit SHA, and only
   then tags the merge commit `v<version>` with a GitHub release, so a failed build leaves no tag.
   Nothing runs on `main`, and nothing is written back to the repo.
-- Once released, the version is recorded where production reads it, as `lume-api`'s is (doc-6, Until
-  staging exists): `release.yml`'s `record` job, as `lume-bot` with a token for `lume-infra` alone
-  (`LUME_BOT_CLIENT_ID`, `LUME_BOT_PRIVATE_KEY`), runs `scripts/record-version.sh`, which sets
-  `image.tag` in `environments/production/lume-cellar/values.yaml` on `lume-infra`'s branch of the
-  same name, made from `main` if it has none, in one commit, `LUME-<n>: record lume-cellar
+- Once released, the version is recorded where production reads it, as `canja-api`'s is (doc-6, Until
+  staging exists): `release.yml`'s `record` job, as `canja-bot` with a token for `canja-infra` alone
+  (`CANJA_BOT_CLIENT_ID`, `CANJA_BOT_PRIVATE_KEY`), runs `scripts/record-version.sh`, which sets
+  `image.tag` in `environments/production/canja-cellar/values.yaml` on `canja-infra`'s branch of the
+  same name, made from `main` if it has none, in one commit, `CANJA-<n>: record canja-cellar
   <version>`, the task taken from the pull request's title, or on a rebuild from its head commit's
   subject. A push that loses a race fetches again and retries; a version already recorded, or older
   than the one recorded (a failed run re-run after a later merge), commits nothing. A failed build
@@ -183,13 +183,13 @@ environment is read on the server when it starts, never built in.
 |---|---|
 | `LUME_API_URL` | The API's service inside the cluster |
 | `SITE_URL` | The address pages are served at, `https://cellar.lumeserve.com`, for canonical addresses, sitemaps and `og:image` |
-| `SENTRY_DSN` | lume-cellar's Sentry project's DSN; without one, Sentry doesn't start. With one that isn't a DSN (an address with the project's key and, last in its path, its id), Sentry doesn't start either, and `instrumentation.ts` writes an error line saying so |
+| `SENTRY_DSN` | canja-cellar's Sentry project's DSN; without one, Sentry doesn't start. With one that isn't a DSN (an address with the project's key and, last in its path, its id), Sentry doesn't start either, and `instrumentation.ts` writes an error line saying so |
 | `SENTRY_ENVIRONMENT` | `production` |
 | `LUME_TEST_FAILURES` | `1` in the end-to-end tests alone, which turns on `/fail` (see `patterns/testing.md`); unset everywhere else |
 
 - **Sentry's release** is the image's version, prefixed `lume-cellar@` (`lume-cellar@0.1.0`), built in
   as `SENTRY_RELEASE`, since it's known when the image is built. Sentry's releases are shared by the
-  organisation's projects, and lume-site's versions are numbered as lume-cellar's.
+  organisation's projects, and canja-site's versions are numbered as canja-cellar's.
 - **The browser's Sentry** gets the DSN, the environment and the release from the root layout, which
   reads them on the server and hands them to `SentryInit`, a Client Component, as props, so no
   `NEXT_PUBLIC_` variable is needed. The CSP's `connect-src` names the DSN's origin. Both are read
@@ -200,7 +200,7 @@ environment is read on the server when it starts, never built in.
 - **No IP, no cookie, no header:** both SDKs are given `dataCollection: { userInfo: false, cookies:
   false, httpHeaders: false }` (Sentry 11's replacement for `sendDefaultPii`, whose defaults collect
   all three), so no event carries the buyer's IP, cookie or header, and the browser doesn't ask Sentry
-  to infer the IP. The project keeps no IP address either (`lume-infra`).
+  to infer the IP. The project keeps no IP address either (`canja-infra`).
 - **Who sends a failure:** a failure on the server is sent by `instrumentation.ts`'s `onRequestError`,
   with `captureException` and the tag `request_id`, not `@sentry/nextjs`'s `captureRequestError`,
   which sends every header of the request. A failure a page shows without, rather than failing, is
@@ -210,7 +210,7 @@ environment is read on the server when it starts, never built in.
   browser, one without a `digest`, so each failure is sent once. A Client Component that fails both
   while rendered on the server and again in the browser is two failures, and sends two events.
 - **The health path,** `/health`, answers 200 with no body and calls nothing. The chart's probes read
-  it. `health` and `fail` are reserved addresses in the API (`lume-api`'s `PublicAddress`), which no
+  it. `health` and `fail` are reserved addresses in the API (`canja-api`'s `PublicAddress`), which no
   seller can claim: Next.js routes both before `[address]`, so they'd hide a catalogue there.
 - **One log line per page request,** JSON, on standard output, which Alloy sends to Grafana: written
   by the proxy, `{ time, level, id, method, path, language }`, the path without its query, the
@@ -223,7 +223,7 @@ environment is read on the server when it starts, never built in.
   `{ time, level: "error", id, error, address }`, from `reportFailure`. The health path and
   Next.js's own files (`/_next/static`, `/_next/image`) log nothing. The status isn't logged:
   Next.js's proxy runs before the page, and a failure has its own line.
-- **No metrics:** the API's metrics already show each call lume-cellar makes.
+- **No metrics:** the API's metrics already show each call canja-cellar makes.
 
 ## Security headers
 
@@ -243,4 +243,4 @@ path.
 | `Permissions-Policy` | Camera, microphone, location and payment off: `camera=(), microphone=(), geolocation=(), payment=()` |
 
 The browser never calls the API: every call is made by the server, so the API needs no CORS for
-lume-cellar.
+canja-cellar.

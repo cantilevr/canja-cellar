@@ -1,15 +1,15 @@
 # Cart
 
 What a buyer picks on a seller's catalogue, each wine in a format with a quantity, sent to the seller
-as a WhatsApp message. lume keeps nothing: the cart is in the buyer's browser, and the order is the
+as a WhatsApp message. Canja keeps nothing: the cart is in the buyer's browser, and the order is the
 conversation that follows on WhatsApp.
 
 ```mermaid
 sequenceDiagram
   autonumber
   actor B as Buyer
-  participant N as lume-cellar
-  participant API as lume-api
+  participant N as canja-cellar
+  participant API as canja-api
   participant W as WhatsApp
   B->>N: Add, 6 of the 750 ml, on a wine's page (a form)
   N->>API: Server Action addToCart: GET /cellar/sellers/quinta-x/wines?ids=..., the cart's wines and this one
@@ -122,11 +122,11 @@ sequenceDiagram
   tab, or WhatsApp's app on a phone.
 - **Send waits for a change to the cart:** its link is the message for the cart as last rendered,
   so from when a change starts, a line's `changeQuantity` or `removeLine`, or `emptyCart`, called
-  on lume-cellar's server, until the page renders again with the cart it leaves, Send is disabled
+  on canja-cellar's server, until the page renders again with the cart it leaves, Send is disabled
   (`cart`'s `CartChanges`, an optimistic state every change holds). A tap on Send right after
   typing a quantity leaves the field, which sends the change, so it opens nothing; once the page
   renders again, Send opens the message with the new quantity.
-- **After sending,** the cart stays, since lume can't know the message was sent; "Empty the cart"
+- **After sending,** the cart stays, since Canja can't know the message was sent; "Empty the cart"
   clears it.
 - **A seller with no WhatsApp contact** has no cart and no contact buttons: their catalogue is for
   browsing only, and their cart's address redirects, 307, to the catalogue, keeping `?lang=`. Not a

@@ -66,7 +66,7 @@ shows a preview.
   `files.lumeserve.com`, uncached and given 10 seconds as an API call is, shrunk to fit 1200 × 630,
   and put on the muted background, written as a palette PNG, near 100 KB for a photo, under what
   chat apps take. Not Next.js's `ImageResponse`, which would decode the image a second time and write
-  a full-colour PNG of 400 to 500 KB. `sharp` is a dependency of lume-cellar's own, at the version
+  a full-colour PNG of 400 to 500 KB. `sharp` is a dependency of canja-cellar's own, at the version
   Next.js brings, and its `standalone` output carries it.
 - **A photo that can't be fetched or read** draws the muted background alone, still answering 200,
   so it's an error line, `{ time, level: "error", id, error, image }`, with the request's id and the
@@ -100,7 +100,7 @@ A wine's page carries schema.org `Product` as JSON-LD, built by `wine`'s `produc
 - **`offers`:** an `Offer` per format, with `price` in euros, VAT included (`"18.50"`), and
   `priceCurrency` `EUR`; the bottles in it as its `eligibleQuantity`, a `QuantitativeValue` in
   pieces (`H87`), and an `itemOffered`, a `Product` with the full name and their size as its
-  `size`, a `QuantitativeValue` in millilitres (`MLT`). It has no `availability`: lume doesn't keep
+  `size`, a `QuantitativeValue` in millilitres (`MLT`). It has no `availability`: Canja doesn't keep
   stock, and the seller confirms what's available on WhatsApp.
 - **Written** as Next.js's JSON-LD guide says, a `<script type="application/ld+json">` in the page,
   `<` escaped as `\u003c`, so a name can't close the script. A data block isn't run, so it carries no
