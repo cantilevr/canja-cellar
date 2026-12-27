@@ -1,6 +1,6 @@
 # Language
 
-lume-cellar is in Portuguese and English, its own words and the seller's. A seller writes in one or
+canja-cellar is in Portuguese and English, its own words and the seller's. A seller writes in one or
 both, `SellerResponse.languages`, the main one first; most write in Portuguese alone. A seller's pages
 are only ever in the seller's languages.
 
@@ -13,7 +13,7 @@ are only ever in the seller's languages.
 | Otherwise | The first of `Accept-Language`'s languages, by its `q`, that's Portuguese or English in any region; otherwise Portuguese |
 
 **The page's language** is the language asked when the seller has it, otherwise the seller's main
-one: a seller with one language has every page in it, whatever the buyer asked. lume-cellar works it
+one: a seller with one language has every page in it, whatever the buyer asked. canja-cellar works it
 out itself, from `SellerResponse.languages`, rather than from the API's `Content-Language`, so the
 root layout can set `<html lang>`, `pt-PT` or `en-GB` (see `layout.md`). Pages without a seller, the
 not-found and error pages, are in the language asked.
@@ -48,7 +48,7 @@ not-found and error pages, are in the language asked.
   `search.md`). They're never stored, `Cache-Control: private, no-store` (see `rendering.md`), so no
   cache can serve one language for another, and they send no `Vary` of their own: Next.js sets a
   page's `Vary` to its own headers, over any the proxy sets.
-- **next-intl** holds lume-cellar's own words: `platform/i18n/messages/pt.json` and `en.json` for
+- **next-intl** holds canja-cellar's own words: `platform/i18n/messages/pt.json` and `en.json` for
   what no feature owns, such as "Page not found", and each feature's `messages/pt.json` and
   `en.json`, under the feature's name, `t("catalogue.filters")`. `app/i18n.ts`, next-intl's request
   config, gathers them through each feature's `index.ts`, as Console's does, and the type check

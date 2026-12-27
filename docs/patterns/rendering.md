@@ -7,8 +7,8 @@ sequenceDiagram
   autonumber
   actor B as Buyer
   participant CF as Cloudflare
-  participant N as lume-cellar
-  participant API as lume-api, in the cluster
+  participant N as canja-cellar
+  participant API as canja-api, in the cluster
   B->>CF: GET cellar.lumeserve.com/quinta-x?grape=Touriga Nacional
   CF->>N: through the tunnel
   N->>API: GET /cellar/sellers/quinta-x
@@ -72,6 +72,6 @@ sequenceDiagram
   catalogue's first 8 cards load their photo at once, the first screen and one more (two rows on a
   desktop, four on a phone); the rest load lazily, as the browser nears them.
 - **Resized images are cached twice:** on the pod's disk, Next.js's own cache, lost on a restart, and
-  at Cloudflare, whose cache rule for `/_next/image` (in `lume-infra`) keeps them for 30 days, as
+  at Cloudflare, whose cache rule for `/_next/image` (in `canja-infra`) keeps them for 30 days, as
   `minimumCacheTTL` says. A photo's key changes whenever it's replaced, so a cached size is never
   stale.

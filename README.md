@@ -1,7 +1,7 @@
-# lume-cellar
+# canja-cellar
 
 Cellar's public catalogues: the link a wine seller shares with buyers, at
-`cellar.lumeserve.com/<seller>`, in React and Next.js. What Cellar does is in `lume-backlog` (the
+`cellar.lumeserve.com/<seller>`, in React and Next.js. What Cellar does is in `canja-backlog` (the
 Cellar document); this repo holds its code and its own docs, under `docs/`.
 
 - Node 26 and pnpm, as `package.json` names them.
@@ -28,5 +28,5 @@ The image CI releases (`docs/conventions.md`, Deploys) builds locally too, given
 token in `PACKAGES_READ_TOKEN`:
 
 ```sh
-docker build --secret id=packages_token,env=PACKAGES_READ_TOKEN --build-arg VERSION=<version> -t lume-cellar .
+docker build --secret id=packages_token,env=PACKAGES_READ_TOKEN --build-arg VERSION=<version> -t canja-cellar .
 ```

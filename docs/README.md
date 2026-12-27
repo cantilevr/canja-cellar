@@ -1,14 +1,14 @@
-# lume-cellar docs
+# canja-cellar docs
 
-What concerns only lume-cellar. What concerns more than one repo is in `lume-backlog`; what Cellar
-does, and in which order, is in its Cellar document. The API it reads is `lume-api`'s `cellar` module
+What concerns only canja-cellar. What concerns more than one repo is in `canja-backlog`; what Cellar
+does, and in which order, is in its Cellar document. The API it reads is `canja-api`'s `cellar` module
 (its public endpoints).
 
 | Doc | Holds |
 |---|---|
 | [Conventions](conventions.md) | The tools, the rules lint enforces, what review keeps, when a comment is written, CI, Renovate, deploys and the security headers |
 | Patterns, under `patterns/` | How every page behaves |
-| Pages, under `pages/`, one file each | Its address, what it shows, the calls it makes, its states, its text in Portuguese and English, and, until its milestone lands, a link to its design in `lume-designs` |
+| Pages, under `pages/`, one file each | Its address, what it shows, the calls it makes, its states, its text in Portuguese and English, and, until its milestone lands, a link to its design in `canja-designs` |
 
 ## Patterns
 
@@ -32,7 +32,7 @@ does, and in which order, is in its Cellar document. The API it reads is `lume-a
 
 ## Milestones
 
-The designs of pages not built yet are in one place, built from `lume-designs`:
+The designs of pages not built yet are in one place, built from `canja-designs`:
 https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs. A page doc links to each of its states, as
 `#<state>`. Once the milestone that builds a page lands, its designs and the links to them are
 deleted, and the page itself is the reference.

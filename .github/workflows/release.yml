@@ -112,18 +112,18 @@ jobs:
       - id: token
         uses: actions/create-github-app-token@v3
         with:
-          client-id: ${{ secrets.LUME_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
+          client-id: ${{ secrets.CANJA_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.CANJA_BOT_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
-          repositories: lume-infra
+          repositories: canja-infra
           permission-contents: write
       - uses: actions/checkout@v7
         with:
-          repository: ${{ github.repository_owner }}/lume-infra
-          path: lume-infra
+          repository: ${{ github.repository_owner }}/canja-infra
+          path: canja-infra
           token: ${{ steps.token.outputs.token }}
-      - name: Identify as lume-bot
-        working-directory: lume-infra
+      - name: Identify as canja-bot
+        working-directory: canja-infra
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           SLUG: ${{ steps.token.outputs.app-slug }}
@@ -136,4 +136,4 @@ jobs:
           BRANCH: ${{ needs.release.outputs.branch }}
           VERSION: ${{ needs.release.outputs.version }}
           TITLE: ${{ needs.release.outputs.title }}
-        run: scripts/record-version.sh lume-infra "$BRANCH" "$VERSION" "$TITLE"
+        run: scripts/record-version.sh canja-infra "$BRANCH" "$VERSION" "$TITLE"
