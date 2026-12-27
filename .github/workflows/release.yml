@@ -10,16 +10,20 @@ on:
         type: string
 concurrency:
   group: release
+  queue: max
   cancel-in-progress: false
 permissions:
-  contents: write
+  contents: read
   packages: write
 jobs:
   release:
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.merged && github.base_ref != 'main')
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged && github.base_ref != 'main' && !startsWith(github.base_ref, 'canja-'))
     runs-on: ubuntu-24.04-arm
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
     outputs:
-      version: ${{ steps.next.outputs.version }}
       sha: ${{ steps.target.outputs.sha }}
       branch: ${{ steps.title.outputs.branch }}
       title: ${{ steps.title.outputs.title }}
@@ -33,19 +37,14 @@ jobs:
           EVENT: ${{ github.event_name }}
           BRANCH: ${{ inputs.branch }}
           MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
-          PR: ${{ github.event.pull_request.number }}
-          TITLE: ${{ github.event.pull_request.title }}
         run: |
           if [ "$EVENT" = workflow_dispatch ]; then
-            scripts/rebuild-target.sh "$BRANCH" >> "$GITHUB_OUTPUT"
+            sha=$(scripts/rebuild-target.sh "$BRANCH")
           else
-            {
-              echo "sha=$MERGE_SHA"
-              echo "notes<<EOF"
-              echo "#$PR $TITLE"
-              echo "EOF"
-            } >> "$GITHUB_OUTPUT"
+            sha=$MERGE_SHA
           fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "SHA=$sha" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
         with:
           ref: ${{ steps.target.outputs.sha }}
@@ -64,20 +63,24 @@ jobs:
             echo "branch=$BASE_REF"
             echo "title=$PR_TITLE"
           fi >> "$GITHUB_OUTPUT"
-      - id: next
-        name: Next version
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          tag=$(gh release view --json tagName -q .tagName 2>/dev/null || true)
-          scripts/version.sh "$tag" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@v4
       - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ github.token }}
-      - uses: docker/build-push-action@v7
+      - id: image
+        name: Whether the commit already has its image
+        run: |
+          if error=$(docker buildx imagetools inspect "$IMAGE:$SHA" 2>&1 > /dev/null); then
+            echo "::notice::$IMAGE:$SHA is already published"
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          elif [[ $error != *": not found"* ]]; then
+            echo "::error::couldn't read $IMAGE:$SHA: $error"
+            exit 1
+          fi
+      - if: steps.image.outputs.published != 'true'
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/arm64
@@ -85,22 +88,12 @@ jobs:
           secrets: |
             packages_token=${{ secrets.PACKAGES_READ_TOKEN }}
           build-args: |
-            VERSION=${{ steps.next.outputs.version }}
-          tags: |
-            ghcr.io/${{ github.repository }}:${{ steps.next.outputs.version }}
-            ghcr.io/${{ github.repository }}:${{ steps.target.outputs.sha }}
+            REVISION=${{ env.SHA }}
+          tags: ${{ env.IMAGE }}:${{ env.SHA }}
           labels: |
-            org.opencontainers.image.version=${{ steps.next.outputs.version }}
-            org.opencontainers.image.revision=${{ steps.target.outputs.sha }}
+            org.opencontainers.image.revision=${{ env.SHA }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      - name: Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SHA: ${{ steps.target.outputs.sha }}
-          VERSION: ${{ steps.next.outputs.version }}
-          NOTES: ${{ steps.target.outputs.notes }}
-        run: gh release create "v$VERSION" --target "$SHA" --title "v$VERSION" --notes "$NOTES"
   record:
     needs: release
     runs-on: ubuntu-latest
@@ -131,9 +124,14 @@ jobs:
           id=$(gh api "/users/${SLUG}[bot]" --jq .id)
           git config user.name "${SLUG}[bot]"
           git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
-      - name: Commit the version
+      - id: head
         env:
           BRANCH: ${{ needs.release.outputs.branch }}
-          VERSION: ${{ needs.release.outputs.version }}
+        run: scripts/still-head.sh "$BRANCH" >> "$GITHUB_OUTPUT"
+      - name: Commit the image's tag
+        if: steps.head.outputs.still == 'true'
+        env:
+          BRANCH: ${{ needs.release.outputs.branch }}
+          SHA: ${{ needs.release.outputs.sha }}
           TITLE: ${{ needs.release.outputs.title }}
-        run: scripts/record-version.sh canja-infra "$BRANCH" "$VERSION" "$TITLE"
+        run: scripts/record-version.sh canja-infra "$BRANCH" "$SHA" "$TITLE"

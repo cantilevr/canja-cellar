@@ -13,14 +13,14 @@ describe("Sentry's settings", () => {
   it("are read from the environment, and Sentry's origin from the DSN", async () => {
     vi.stubEnv("SENTRY_DSN", "https://key@o1.ingest.de.sentry.io/2");
     vi.stubEnv("SENTRY_ENVIRONMENT", "production");
-    vi.stubEnv("SENTRY_RELEASE", "lume-cellar@0.1.3");
+    vi.stubEnv("SENTRY_RELEASE", "f685e17240dbf5f885cf295440ffb2d3de2116e0");
 
     const { sentryOrigin, sentrySettings } = await freshSettings();
 
     expect(sentrySettings()).toEqual({
       dsn: "https://key@o1.ingest.de.sentry.io/2",
       environment: "production",
-      release: "lume-cellar@0.1.3",
+      release: "f685e17240dbf5f885cf295440ffb2d3de2116e0",
     });
     expect(sentryOrigin()).toBe("https://o1.ingest.de.sentry.io");
   });

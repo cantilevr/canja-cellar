@@ -48,7 +48,7 @@ test("a failure on the server reaches Sentry with the request's id, and nothing 
   expect(event).toMatchObject({
     platform: "node",
     environment: "test",
-    release: "lume-cellar@test",
+    release: "test-commit",
   });
   expectNothingPersonal(event);
 });
@@ -71,7 +71,7 @@ test("a failure in the browser reaches Sentry with the request's id, and nothing
   expect(event).toMatchObject({
     platform: "javascript",
     environment: "test",
-    release: "lume-cellar@test",
+    release: "test-commit",
   });
   expectNothingPersonal(event);
 });

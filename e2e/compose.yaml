@@ -18,7 +18,8 @@ services:
       - "8025:8025"
 
   api:
-    image: ghcr.io/cantilevr/lume-api:${LUME_API_VERSION:?run e2e/api-version.sh to set LUME_API_VERSION}
+    image: ghcr.io/cantilevr/canja-api:latest
+    pull_policy: always
     depends_on:
       postgres:
         condition: service_healthy
