@@ -243,7 +243,7 @@ for (const { after, next } of [
 }
 
 describe("back to the same place", () => {
-  const key = "lume.catalogue:quinta-x:en:region=Douro";
+  const key = "canja.catalogue:quinta-x:en:region=Douro";
 
   const place = { wines: [aWine(25)], next: "cursor-2", scrollY: 1200 };
 

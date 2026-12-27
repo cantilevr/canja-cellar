@@ -10,7 +10,7 @@ src/
     layout.tsx                the root: <html lang>, metadataBase from SITE_URL (see search.md), the fonts, the tokens, Sentry's settings for SentryInit, the error page's words through NextIntlClientProvider
     i18n.ts                   next-intl's request config: the page's language, and every feature's messages gathered (see language.md)
     health/route.ts           /health, for the probes (see conventions.md, Running)
-    fail/page.tsx             /fail, a failure on purpose for the end-to-end tests, a 404 unless LUME_TEST_FAILURES is 1 (see testing.md)
+    fail/page.tsx             /fail, a failure on purpose for the end-to-end tests, a 404 unless CANJA_TEST_FAILURES is 1 (see testing.md)
     sitemap.xml/route.ts      the sitemap index, one entry per seller (see search.md)
     robots.ts                 allows everything, names the sitemap index
     [address]/
@@ -34,7 +34,7 @@ src/
     wine/                     a wine's page and its not-found; a format's Add, AddToCart, given cart's addToCart by the route; "Ask on WhatsApp"'s link, in ask.ts; its link preview's description, in preview.ts
     cart/                     the cart's cookie, its lines read once per request (getCart, in cart.ts), its Server Actions (add-to-cart.ts, change-quantity.ts, remove-line.ts, empty-cart.ts, their arguments read in arguments.ts) and the WhatsApp message, in message.ts (see cart.md); a line's quantity, CartQuantity, and its Remove, CartRemove, and the cart's CartEmpty, given their actions by the route, and what a change holds, in components/cart-changes.tsx: Send waiting for it, and its failure (useCartChange)
   platform/                   what every feature uses
-    api/                      the API client, configured with LUME_API_URL and its 10-second timeout, and the options every call takes but the sitemap index's, which keeps its own for an hour
+    api/                      the API client, configured with CANJA_API_URL and its 10-second timeout, and the options every call takes but the sitemap index's, which keeps its own for an hour
     i18n/                     the language's choice, the address's header, the formats (money, sizes, alcohol), platform's own messages
     observability/            the log lines, the request's id, a failure a page shows without (reportFailure: its line and its event in Sentry), Sentry's settings, SentryInit and the browser's Sentry, loaded by it
     preview/                  a link preview's image: a photo or a logo fetched and drawn with sharp on the muted background, as a PNG (see search.md)
@@ -63,16 +63,16 @@ A feature holds what it needs, each part in a folder of its own when it has one:
   `(shop)/layout.tsx`, a route group, and a missing seller lands in `[address]/not-found.tsx`; a missing
   wine, thrown by its page, lands in `[wineId]/not-found.tsx`, under the seller's header; any other
   address lands in `app/not-found.tsx`. A not-found page takes no params, so the wine's reads the
-  seller's address, for "See the catalogue", from the proxy's `x-lume-address` header.
+  seller's address, for "See the catalogue", from the proxy's `x-canja-address` header.
 - **`<html lang>`** is the root layout's, which can't read `[address]`. The proxy passes the address,
   the path's first segment when, decoded, it's shaped as an address (the API's own pattern, from the
   client), in its normal form (see `search.md`), and the language asked (see `language.md`) in the
-  request's headers, `x-lume-address` and `x-lume-language`, over any the request carried;
+  request's headers, `x-canja-address` and `x-canja-language`, over any the request carried;
   `app/i18n.ts`, next-intl's request config, reads them, loads the seller through the same call the
   shop's layout makes, shared by React's `cache`, and picks the page's language, which the root layout
   sets. With no seller, or no answer, it's the language asked.
 - **A layout reads no query and no path,** so the proxy passes the request's path and query too, as
-  `x-lume-url`: the shop's layout reads `?lang=` from it, and redirects a language the seller hasn't
+  `x-canja-url`: the shop's layout reads `?lang=` from it, and redirects a language the seller hasn't
   to the same address without it (see `language.md`). The header's language switch doesn't: Next.js
   keeps the layout as the buyer moves between a seller's pages, so the request it was drawn for may
   be another page's; `LanguageChoice` reads the browser's address, with `usePathname` and

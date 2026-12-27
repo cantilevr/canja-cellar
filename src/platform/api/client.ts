@@ -2,7 +2,7 @@ import { configure } from "@cantilevr/canja-api-client";
 
 // The timeout counts a call's retries. It's the client's default too, set here so a change to that
 // default can't change it.
-const apiSettings = { baseUrl: process.env.LUME_API_URL, callTimeoutMs: 10_000 };
+const apiSettings = { baseUrl: process.env.CANJA_API_URL, callTimeoutMs: 10_000 };
 
 configure(apiSettings);
 

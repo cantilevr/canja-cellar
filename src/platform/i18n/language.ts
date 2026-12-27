@@ -1,8 +1,8 @@
 type Language = "pt" | "en";
 
-const LANGUAGE_HEADER = "x-lume-language";
+const LANGUAGE_HEADER = "x-canja-language";
 
-const LANGUAGE_COOKIE = "lume_lang";
+const LANGUAGE_COOKIE = "canja_lang";
 
 const languageCookieOptions = {
   path: "/",

@@ -50,7 +50,7 @@ of `WineCard`s that loads more as the buyer scrolls, and `SiteFooter`.
 - **Back from a wine** returns to the same place. As the buyer leaves the catalogue (when
   `MoreWines` unmounts, as on the client-side navigation to a wine, while the page is still in the
   document), `MoreWines` keeps in `sessionStorage`, under
-  `lume.catalogue:{address}:{language}:{the filters' query string}`, its place for the history entry
+  `canja.catalogue:{address}:{language}:{the filters' query string}`, its place for the history entry
   it was on, by the entry's key from the Navigation API (`navigation.currentEntry.key`):
   `{ wines, next, scrollY }`, the wines it appended, the cursor and where the page was. One place for
   each entry, so a later visit with the same filters doesn't lose an earlier one's; a place whose

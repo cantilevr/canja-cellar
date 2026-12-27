@@ -21,7 +21,7 @@ test.describe("a seller with Portuguese and English", () => {
     seller,
   }) => {
     await seller.changeLanguages(["pt", "en"]);
-    await context.addCookies([{ name: "lume_lang", value: "pt", url: "http://localhost:3100" }]);
+    await context.addCookies([{ name: "canja_lang", value: "pt", url: "http://localhost:3100" }]);
 
     await page.goto(`/${seller.address}`);
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-PT");
@@ -89,7 +89,7 @@ test.describe("the language switch", () => {
     await expect(
       page.getByRole("navigation", { name: "Language" }).getByRole("link", { name: "EN" }),
     ).toHaveAttribute("aria-current", "true");
-    const [cookie] = (await context.cookies()).filter(({ name }) => name === "lume_lang");
+    const [cookie] = (await context.cookies()).filter(({ name }) => name === "canja_lang");
     expect(cookie).toMatchObject({ value: "en", httpOnly: true, secure: true, sameSite: "Lax" });
     const days = ((cookie?.expires ?? 0) - Date.now() / 1000) / 86_400;
     expect(days).toBeGreaterThan(179);
@@ -156,7 +156,7 @@ test.describe("pages without a seller", () => {
     page,
     context,
   }) => {
-    await context.addCookies([{ name: "lume_lang", value: "en", url: "http://localhost:3100" }]);
+    await context.addCookies([{ name: "canja_lang", value: "en", url: "http://localhost:3100" }]);
 
     await page.goto("/quinta-x");
 

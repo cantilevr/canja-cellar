@@ -61,7 +61,7 @@ async function openCart(lines: Line[], language: Language = "pt", url = "/quinta
     "quinta-x",
     language,
     url,
-    lines.length > 0 ? `lume_cart=${cookieValueOf(lines)}` : undefined,
+    lines.length > 0 ? `canja_cart=${cookieValueOf(lines)}` : undefined,
   );
   await renderPage(() =>
     CartRoute({ params, searchParams: Promise.resolve(Object.fromEntries(query)) }),

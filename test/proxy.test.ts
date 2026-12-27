@@ -24,7 +24,7 @@ describe("proxy's log line", () => {
         headers: {
           "cf-ray": "8f1c2a-LIS",
           "accept-language": "en-GB,pt;q=0.5",
-          cookie: "lume_lang=en",
+          cookie: "canja_lang=en",
           "cf-connecting-ip": "203.0.113.7",
         },
       }),
@@ -78,18 +78,18 @@ describe("proxy's request id", () => {
 });
 
 describe("proxy's address", () => {
-  it("passes the path's first segment to the page as x-lume-address", () => {
+  it("passes the path's first segment to the page as x-canja-address", () => {
     const response = proxy(new NextRequest("http://localhost/quinta-x/0190a4c2?lang=en"));
 
-    expect(response.headers.get("x-middleware-request-x-lume-address")).toBe("quinta-x");
+    expect(response.headers.get("x-middleware-request-x-canja-address")).toBe("quinta-x");
   });
 
   it("passes none for /, over one the request carried", () => {
     const response = proxy(
-      new NextRequest("http://localhost/", { headers: { "x-lume-address": "forged" } }),
+      new NextRequest("http://localhost/", { headers: { "x-canja-address": "forged" } }),
     );
 
-    expect(response.headers.get("x-middleware-request-x-lume-address")).toBeNull();
+    expect(response.headers.get("x-middleware-request-x-canja-address")).toBeNull();
   });
 });
 
@@ -98,7 +98,7 @@ describe("proxy's address, for paths that can't be a seller's", () => {
     it(`passes none for ${path}`, () => {
       const response = proxy(new NextRequest(`http://localhost${path}`));
 
-      expect(response.headers.get("x-middleware-request-x-lume-address")).toBeNull();
+      expect(response.headers.get("x-middleware-request-x-canja-address")).toBeNull();
     });
   }
 });
@@ -155,75 +155,75 @@ describe("proxy's address, percent-encoded", () => {
       const response = proxy(new NextRequest(`http://localhost${path}`));
 
       expect(response.headers.get("location")).toBeNull();
-      expect(response.headers.get("x-middleware-request-x-lume-address")).toBeNull();
+      expect(response.headers.get("x-middleware-request-x-canja-address")).toBeNull();
     });
   }
 
   it("rewrites a first segment whose encoding isn't valid to /, which has no page", () => {
     const response = proxy(
       new NextRequest("http://localhost/%E0/x", {
-        headers: { "accept-language": "en-GB", "x-lume-address": "forged" },
+        headers: { "accept-language": "en-GB", "x-canja-address": "forged" },
       }),
     );
 
     expect(response.headers.get("location")).toBeNull();
     expect(response.headers.get("x-middleware-rewrite")).toBe("http://localhost/");
-    expect(response.headers.get("x-middleware-request-x-lume-address")).toBeNull();
-    expect(response.headers.get("x-middleware-request-x-lume-language")).toBe("en");
+    expect(response.headers.get("x-middleware-request-x-canja-address")).toBeNull();
+    expect(response.headers.get("x-middleware-request-x-canja-language")).toBe("en");
     expect(response.headers.get("content-security-policy")).toContain("'nonce-");
   });
 });
 
 describe("proxy's language", () => {
-  it("passes the language asked to the page as x-lume-language: ?lang= over the cookie", () => {
+  it("passes the language asked to the page as x-canja-language: ?lang= over the cookie", () => {
     const response = proxy(
       new NextRequest("http://localhost/quinta-x?lang=en", {
-        headers: { cookie: "lume_lang=pt", "accept-language": "pt-PT" },
+        headers: { cookie: "canja_lang=pt", "accept-language": "pt-PT" },
       }),
     );
 
-    expect(response.headers.get("x-middleware-request-x-lume-language")).toBe("en");
+    expect(response.headers.get("x-middleware-request-x-canja-language")).toBe("en");
   });
 
   it("passes the cookie's without ?lang=, over Accept-Language, and logs it", () => {
     const response = proxy(
       new NextRequest("http://localhost/quinta-x", {
-        headers: { cookie: "lume_lang=en", "accept-language": "pt-PT" },
+        headers: { cookie: "canja_lang=en", "accept-language": "pt-PT" },
       }),
     );
 
-    expect(response.headers.get("x-middleware-request-x-lume-language")).toBe("en");
+    expect(response.headers.get("x-middleware-request-x-canja-language")).toBe("en");
     expect(lines()).toEqual([expect.objectContaining({ language: "en" })]);
   });
 
   it("passes Accept-Language's otherwise, over one the request carried", () => {
     const response = proxy(
       new NextRequest("http://localhost/", {
-        headers: { "accept-language": "en-GB", "x-lume-language": "pt" },
+        headers: { "accept-language": "en-GB", "x-canja-language": "pt" },
       }),
     );
 
-    expect(response.headers.get("x-middleware-request-x-lume-language")).toBe("en");
+    expect(response.headers.get("x-middleware-request-x-canja-language")).toBe("en");
   });
 
-  it("passes the path and its query to the page as x-lume-url, over one the request carried", () => {
+  it("passes the path and its query to the page as x-canja-url, over one the request carried", () => {
     const response = proxy(
       new NextRequest("http://localhost/quinta-x/0190a4c2?grape=Baga&lang=en", {
-        headers: { "x-lume-url": "/forged" },
+        headers: { "x-canja-url": "/forged" },
       }),
     );
 
-    expect(response.headers.get("x-middleware-request-x-lume-url")).toBe(
+    expect(response.headers.get("x-middleware-request-x-canja-url")).toBe(
       "/quinta-x/0190a4c2?grape=Baga&lang=en",
     );
   });
 });
 
 describe("proxy's language switch, choose=1", () => {
-  it("keeps ?lang= in lume_lang for 180 days, and redirects 307 to the address without choose", () => {
+  it("keeps ?lang= in canja_lang for 180 days, and redirects 307 to the address without choose", () => {
     const response = proxy(
       new NextRequest("http://localhost/quinta-x/0190a4c2?grape=Baga&lang=en&choose=1", {
-        headers: { cookie: "lume_lang=pt" },
+        headers: { cookie: "canja_lang=pt" },
       }),
     );
 
@@ -233,7 +233,7 @@ describe("proxy's language switch, choose=1", () => {
     );
 
     const cookie = response.headers.get("set-cookie") ?? "";
-    expect(cookie).toMatch(/^lume_lang=en; /);
+    expect(cookie).toMatch(/^canja_lang=en; /);
     for (const attribute of ["Path=/", "Max-Age=15552000", "HttpOnly", "Secure", "SameSite=lax"]) {
       expect(cookie).toContain(attribute);
     }

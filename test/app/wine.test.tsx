@@ -464,7 +464,7 @@ describe("a full cart", () => {
     ...others.map(({ id }) => ({ wineId: id, volumeMl: 750, units: 1, quantity: 1 })),
     { wineId: WINE_ID, volumeMl: 750, units: 1, quantity: 2 },
   ];
-  const cart = `lume_cart=${cookieValueOf(lines)}`;
+  const cart = `canja_cart=${cookieValueOf(lines)}`;
 
   function published(wines: PublicWineResponse[]) {
     api.use(

@@ -7,7 +7,7 @@ type Place = { wines: Wine[]; next: string | null; scrollY: number };
 type Kept = Record<string, Place>;
 
 function storageKey(address: string, filters: Filters, language: Language) {
-  return `lume.catalogue:${address}:${language}:${new URLSearchParams(filters)}`;
+  return `canja.catalogue:${address}:${language}:${new URLSearchParams(filters)}`;
 }
 
 function currentEntry() {

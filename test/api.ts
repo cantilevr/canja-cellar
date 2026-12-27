@@ -4,7 +4,7 @@ import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll } from "vitest";
 import { apiSettings } from "@/platform/api/client";
 
-const API_URL = "http://api.lume.test";
+const API_URL = "http://api.canja.test";
 
 const api = setupServer();
 

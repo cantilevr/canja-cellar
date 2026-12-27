@@ -1,4 +1,4 @@
-name: lume-cellar-e2e
+name: canja-cellar-e2e
 
 services:
   postgres:
@@ -33,23 +33,23 @@ services:
       SPRING_DATASOURCE_PASSWORD: lume_app
       SPRING_FLYWAY_USER: lume_owner
       SPRING_FLYWAY_PASSWORD: lume_owner
-      LUME_ADMIN_APIKEYHASH: c3c9e7d4af8b3ff80631171aa7a2326b26a999f84d9128de9fea15c46f5cf3b0
-      LUME_EMAIL_SENDER: smtp
-      LUME_EMAIL_FROM: lume <no-reply@lume.test>
+      CANJA_ADMIN_APIKEYHASH: 42bcb4b57e74a968024bb150e4e6343655c7cd30729f090c15c5ca9cde1c18e7
+      CANJA_EMAIL_SENDER: smtp
+      CANJA_EMAIL_FROM: canja <no-reply@canja.test>
       SPRING_MAIL_HOST: mailpit
       SPRING_MAIL_PORT: "1025"
       # No Console here: the sign-in link is only read for its token, and no browser calls the API.
-      LUME_WEB_SIGNINURL: https://console.lume.test/sign-in
-      LUME_WEB_ALLOWEDORIGIN: https://console.lume.test
+      CANJA_WEB_SIGNINURL: https://console.canja.test/sign-in
+      CANJA_WEB_ALLOWEDORIGIN: https://console.canja.test
       # No agent connects here: the API needs the OAuth settings to start, not an agent.
-      LUME_OAUTH_ISSUER: http://localhost:8080
-      LUME_OAUTH_CONNECTURL: https://console.lume.test/connect
+      CANJA_OAUTH_ISSUER: http://localhost:8080
+      CANJA_OAUTH_CONNECTURL: https://console.canja.test/connect
       # No test reads or writes a file: the API needs the settings to start, not the storage.
-      LUME_FILES_BUCKET: lume-files
-      LUME_FILES_ENDPOINT: https://files.lume.test
-      LUME_FILES_ACCESSKEYID: lume-e2e
-      LUME_FILES_SECRETACCESSKEY: lume-e2e-secret
-      LUME_FILES_PUBLICBASEURL: https://files.lume.test/lume-files
+      CANJA_FILES_BUCKET: canja-files
+      CANJA_FILES_ENDPOINT: https://files.canja.test
+      CANJA_FILES_ACCESSKEYID: canja-e2e
+      CANJA_FILES_SECRETACCESSKEY: canja-e2e-secret
+      CANJA_FILES_PUBLICBASEURL: https://files.canja.test/canja-files
     healthcheck:
       test:
         - CMD

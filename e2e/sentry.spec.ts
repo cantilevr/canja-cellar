@@ -40,7 +40,7 @@ test("a failure on the server reaches Sentry with the request's id, and nothing 
 }) => {
   const serverRay = rayId();
   await request.get("/fail", {
-    headers: { "cf-ray": serverRay, cookie: "lume_lang=a-buyers-cookie" },
+    headers: { "cf-ray": serverRay, cookie: "canja_lang=a-buyers-cookie" },
   });
 
   const event = await eventFor(request, serverRay);
@@ -60,7 +60,7 @@ test("a failure in the browser reaches Sentry with the request's id, and nothing
 }) => {
   const browserRay = rayId();
   await context.addCookies([
-    { name: "lume_lang", value: "a-buyers-cookie", url: "http://localhost:3100" },
+    { name: "canja_lang", value: "a-buyers-cookie", url: "http://localhost:3100" },
   ]);
   await page.setExtraHTTPHeaders({ "cf-ray": browserRay });
   await page.goto("/fail?in=browser");

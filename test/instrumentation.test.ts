@@ -19,7 +19,7 @@ describe("onRequestError", () => {
       {
         path: "/quinta-x?grape=Baga",
         method: "GET",
-        headers: { "x-request-id": "8f1c2a-LIS", cookie: "lume_lang=en" },
+        headers: { "x-request-id": "8f1c2a-LIS", cookie: "canja_lang=en" },
       },
       {
         routerKind: "App Router",

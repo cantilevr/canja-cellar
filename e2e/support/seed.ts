@@ -32,7 +32,7 @@ export const test = base.extend<{ seller: Seller }>({
   // eslint-disable-next-line no-empty-pattern
   seller: async ({}, use) => {
     const name = "Casa Ferreira";
-    const email = `owner-${randomUUID()}@lume.test`;
+    const email = `owner-${randomUUID()}@canja.test`;
     const accountId = await inviteOwner(email, name);
     const api = await signIn(email);
 
@@ -98,7 +98,7 @@ async function inviteOwner(email: string, accountName: string): Promise<string> 
     "pnpm",
     [
       "exec",
-      "lume",
+      "canja",
       "invite",
       "--json",
       "--email",
@@ -110,7 +110,7 @@ async function inviteOwner(email: string, accountName: string): Promise<string> 
       "--products",
       "cellar",
     ],
-    { env: { ...process.env, LUME_API_URL: API_URL, LUME_API_KEY: ADMIN_KEY } },
+    { env: { ...process.env, CANJA_API_URL: API_URL, CANJA_API_KEY: ADMIN_KEY } },
   );
   return (JSON.parse(stdout) as { account: string }).account;
 }
@@ -125,12 +125,12 @@ async function signIn(email: string): Promise<APIRequestContext> {
       data: { token } satisfies SignInRequest,
     });
     expect(response.status()).toBe(204);
-    session = /lume_session=([^;]+)/.exec(response.headers()["set-cookie"] ?? "")?.[1];
+    session = /canja_session=([^;]+)/.exec(response.headers()["set-cookie"] ?? "")?.[1];
   } finally {
     await anonymous.dispose();
   }
 
-  if (!session) throw new Error("signing in set no lume_session cookie");
+  if (!session) throw new Error("signing in set no canja_session cookie");
   return request.newContext({
     baseURL: API_URL,
     extraHTTPHeaders: { Authorization: `Bearer ${session}` },

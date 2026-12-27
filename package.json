@@ -1,5 +1,5 @@
 {
-  "name": "lume-cellar",
+  "name": "canja-cellar",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -21,7 +21,7 @@
     "node": "26.x"
   },
   "dependencies": {
-    "@cantilevr/canja-api-client": "0.0.1",
+    "@cantilevr/canja-api-client": "0.0.3",
     "@cantilevr/canja-tokens": "0.0.1",
     "@fontsource-variable/geist": "5.3.0",
     "@sentry/nextjs": "11.27.0",
@@ -38,7 +38,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@cantilevr/canja-cli": "0.0.1",
+    "@cantilevr/canja-cli": "0.0.2",
     "@eslint/js": "10.0.1",
     "@next/eslint-plugin-next": "16.5.1",
     "@playwright/test": "1.65.1",

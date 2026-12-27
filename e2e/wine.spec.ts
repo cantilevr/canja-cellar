@@ -89,7 +89,7 @@ test("Add puts the quantity in the seller's cart, says Added, and keeps the quan
 
   await expect(bottle.getByRole("status")).toHaveText("Adicionado");
   await expect(quantity).toHaveValue("6");
-  const [cart] = (await context.cookies()).filter(({ name }) => name === "lume_cart");
+  const [cart] = (await context.cookies()).filter(({ name }) => name === "canja_cart");
   expect(cart).toMatchObject({
     path: `/${seller.address}`,
     httpOnly: true,
@@ -101,7 +101,7 @@ test("Add puts the quantity in the seller's cart, says Added, and keeps the quan
 
   await bottle.getByRole("button", { name: "Adicionar ao carrinho" }).click();
   await expect
-    .poll(async () => (await context.cookies()).find(({ name }) => name === "lume_cart")?.value)
+    .poll(async () => (await context.cookies()).find(({ name }) => name === "canja_cart")?.value)
     .toMatch(/^[\w-]{22}\.750\.1\.12$/);
   await expect(bottle.getByRole("status")).toHaveText("Adicionado");
   await expect(bottle.getByRole("status")).toHaveText("", { timeout: 5000 });
@@ -123,5 +123,5 @@ test("Add on a wine unpublished since the page loaded adds nothing and shows it'
     page.getByRole("heading", { level: 1, name: "Este vinho já não está no catálogo." }),
   ).toBeVisible();
   await expect(page.getByText("Adicionado")).toHaveCount(0);
-  expect((await context.cookies()).filter(({ name }) => name === "lume_cart")).toEqual([]);
+  expect((await context.cookies()).filter(({ name }) => name === "canja_cart")).toEqual([]);
 });
