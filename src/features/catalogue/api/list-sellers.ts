@@ -1,4 +1,4 @@
-import { listSellers as listSellersResponse } from "@cantilevr/lume-api-client";
+import { listSellers as listSellersResponse } from "@cantilevr/canja-api-client";
 
 // The API's largest page.
 const PAGE_LIMIT = 200;

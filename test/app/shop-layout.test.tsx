@@ -1,5 +1,9 @@
 // @vitest-environment jsdom
-import { configure, type OfferResponse, type PublicWineResponse } from "@cantilevr/lume-api-client";
+import {
+  configure,
+  type OfferResponse,
+  type PublicWineResponse,
+} from "@cantilevr/canja-api-client";
 import * as Sentry from "@sentry/nextjs";
 import { answer, api, API_URL, refuse, useApi } from "@test/api";
 import { aSeller } from "@test/builders/seller";

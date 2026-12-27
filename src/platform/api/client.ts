@@ -1,4 +1,4 @@
-import { configure } from "@cantilevr/lume-api-client";
+import { configure } from "@cantilevr/canja-api-client";
 
 // The timeout counts a call's retries. It's the client's default too, set here so a change to that
 // default can't change it.

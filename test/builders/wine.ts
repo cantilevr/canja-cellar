@@ -1,4 +1,4 @@
-import type { PublicWineResponse } from "@cantilevr/lume-api-client";
+import type { PublicWineResponse } from "@cantilevr/canja-api-client";
 
 function aPublicWine(wine: Partial<PublicWineResponse> = {}): PublicWineResponse {
   return {

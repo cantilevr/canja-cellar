@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { OfferResponse, PublicWineResponse } from "@cantilevr/lume-api-client";
+import type { OfferResponse, PublicWineResponse } from "@cantilevr/canja-api-client";
 import { answer, api, API_URL, refuse, useApi } from "@test/api";
 import { aSeller } from "@test/builders/seller";
 import { aPublicWine, aWinePage } from "@test/builders/wine";

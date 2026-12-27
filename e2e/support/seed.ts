@@ -10,7 +10,7 @@ import type {
   SignInRequest,
   VersionRequest,
   WineResponse,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import { type APIRequestContext, expect, request, test as base } from "@playwright/test";
 import { signInTokenFor } from "./mailpit";
 import { ADMIN_KEY, API_URL } from "./services";

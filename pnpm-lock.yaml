@@ -185,12 +185,12 @@ importers:
 
   .:
     dependencies:
-      '@cantilevr/lume-api-client':
-        specifier: 5.0.0
-        version: 5.0.0(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
-      '@cantilevr/lume-tokens':
-        specifier: 0.5.0
-        version: 0.5.0
+      '@cantilevr/canja-api-client':
+        specifier: 0.0.1
+        version: 0.0.1(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
+      '@cantilevr/canja-tokens':
+        specifier: 0.0.1
+        version: 0.0.1
       '@fontsource-variable/geist':
         specifier: 5.3.0
         version: 5.3.0
@@ -231,9 +231,9 @@ importers:
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.65.1)
-      '@cantilevr/lume-cli':
-        specifier: 2.0.2
-        version: 2.0.2(@types/node@26.6.12)
+      '@cantilevr/canja-cli':
+        specifier: 0.0.1
+        version: 0.0.1(@types/node@26.6.12)
       '@eslint/js':
         specifier: 10.0.1
         version: 10.0.1(eslint@10.15.0(jiti@2.7.0)(supports-color@8.1.1))
@@ -467,25 +467,25 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cantilevr/lume-api-admin-client@2.0.3':
-    resolution: {integrity: sha512-ml7QF5Pra/c83o4M7pSguBMVO8d+7GoEJygFQLuStYihtR5LXSqgfJbTEBHZQgDDXpXePzErRYEeo3zgm4Y4lQ==, tarball: https://npm.pkg.github.com/download/@cantilevr/lume-api-admin-client/2.0.3/8d37280a28c6215259d98f1be53680ae0f41a756}
+  '@cantilevr/canja-api-admin-client@0.0.1':
+    resolution: {integrity: sha512-fXQbG7oNQV39pxagQ8vGysK1OKv3t8WEEITofX478yK7jFhIgJXg51jjfHLGdU1ZdQaj8yjhyut9+qI3Azz8Ng==, tarball: https://npm.pkg.github.com/download/@cantilevr/canja-api-admin-client/0.0.1/3e14687b259117842f2b7d4c8d803933d30eca9c}
     peerDependencies:
       zod: ^4.6.7
 
-  '@cantilevr/lume-api-client@5.0.0':
-    resolution: {integrity: sha512-wqU79OvCjlIDs9KGG3b0XTfcuQVwsPqIQmv9OXyXy0c7O4vHo/MsigUmRTr5A3vpzI5dvwpQwkPnIgPPtwZBhw==, tarball: https://npm.pkg.github.com/download/@cantilevr/lume-api-client/5.0.0/af32fd3a23c21b8f7a46db04150211c3165ee822}
+  '@cantilevr/canja-api-client@0.0.1':
+    resolution: {integrity: sha512-a3j/o3kTJrDPma9UYSkbpMP26yUKK1MYBx58qXnywf6gYuRoqJIMTeo0yhAKZXSeugzaPrTObtgjsc1TS2YdAg==, tarball: https://npm.pkg.github.com/download/@cantilevr/canja-api-client/0.0.1/80a035c6246bfd7390d67f95ad2d84258e4b53fe}
     peerDependencies:
       '@tanstack/react-query': ^5.108.4
       zod: ^4.6.7
 
-  '@cantilevr/lume-cli@2.0.2':
-    resolution: {integrity: sha512-s0pKC5kRbhm1WH7BscAOE6iS8IVM1iyjzJ6PWcrU/XdO/XZYzoMEr/Q8uD7T2pfes/p5DT8+VAL3SpX/9wTRSg==, tarball: https://npm.pkg.github.com/download/@cantilevr/lume-cli/2.0.2/af93d8c4306fa84db492b2aa879ba7ba35047356}
-    engines: {node: '>=24'}
+  '@cantilevr/canja-cli@0.0.1':
+    resolution: {integrity: sha512-kkMNDqz6WGgjU0OkLL4Ox12UTgkLRLW1zrPeI95L0raHYLr/Eyhyr6zLWnBQ/60eqRTaL+BjqkT7vbsVRiohIA==, tarball: https://npm.pkg.github.com/download/@cantilevr/canja-cli/0.0.1/60237edc68a80e8648cd3b1866fd2fa97837675a}
+    engines: {node: 26.x}
     hasBin: true
 
-  '@cantilevr/lume-tokens@0.5.0':
-    resolution: {integrity: sha512-YE4esDVF2LicDiZ5DkDlzsQEQs1a+0R7135uFYoGI4zROQLHjkDyzWC1D26bz/w41a52A9y5CHsgXICOOwE8JQ==, tarball: https://npm.pkg.github.com/download/@cantilevr/lume-tokens/0.5.0/261f64f25f0d1eda042121b178c7f9d6e7376df7}
-    engines: {node: '>=24'}
+  '@cantilevr/canja-tokens@0.0.1':
+    resolution: {integrity: sha512-sWob1T2FJMj48uKxZ647iQbOMx1iw5PFID5/6PjjiiBV65uEvxEGomSnkxC3ZlwU+yn4QmwEZqudxMJHTQRamA==, tarball: https://npm.pkg.github.com/download/@cantilevr/canja-tokens/0.0.1/a46f9db0e2977a8d588115afc7f3e5a29d013fd9}
+    engines: {node: 26.x}
 
   '@dotenvx/dotenvx@1.75.1':
     resolution: {integrity: sha512-/BITOC9dmS/edY2zQwZNicQ059O6RKabtQfyEafV0nGtfYRNHYy1DIPiYVcov40+tob9hfmBnbR963dS+EQ1DQ==}
@@ -4628,27 +4628,27 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cantilevr/lume-api-admin-client@2.0.3(zod@4.6.7)':
+  '@cantilevr/canja-api-admin-client@0.0.1(zod@4.6.7)':
     dependencies:
       uuid: 14.0.3
       zod: 4.6.7
 
-  '@cantilevr/lume-api-client@5.0.0(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)':
+  '@cantilevr/canja-api-client@0.0.1(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)':
     dependencies:
       '@tanstack/react-query': 5.108.7(@types/react@19.3.3)(react@19.3.1)
       uuid: 14.0.3
       zod: 4.6.7
 
-  '@cantilevr/lume-cli@2.0.2(@types/node@26.6.12)':
+  '@cantilevr/canja-cli@0.0.1(@types/node@26.6.12)':
     dependencies:
-      '@cantilevr/lume-api-admin-client': 2.0.3(zod@4.6.7)
+      '@cantilevr/canja-api-admin-client': 0.0.1(zod@4.6.7)
       '@inquirer/prompts': 8.8.1(@types/node@26.6.12)
       '@oclif/core': 5.1.12
       zod: 4.6.7
     transitivePeerDependencies:
       - '@types/node'
 
-  '@cantilevr/lume-tokens@0.5.0': {}
+  '@cantilevr/canja-tokens@0.0.1': {}
 
   '@dotenvx/dotenvx@1.75.1':
     dependencies:

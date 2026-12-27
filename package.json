@@ -21,8 +21,8 @@
     "node": "26.x"
   },
   "dependencies": {
-    "@cantilevr/lume-api-client": "5.0.0",
-    "@cantilevr/lume-tokens": "0.5.0",
+    "@cantilevr/canja-api-client": "0.0.1",
+    "@cantilevr/canja-tokens": "0.0.1",
     "@fontsource-variable/geist": "5.3.0",
     "@sentry/nextjs": "11.27.0",
     "class-variance-authority": "0.7.1",
@@ -38,7 +38,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@cantilevr/lume-cli": "2.0.2",
+    "@cantilevr/canja-cli": "0.0.1",
     "@eslint/js": "10.0.1",
     "@next/eslint-plugin-next": "16.5.1",
     "@playwright/test": "1.65.1",
