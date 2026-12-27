@@ -15,11 +15,11 @@ FROM node:26-slim
 WORKDIR /app
 COPY --from=build --chown=1000:1000 /src/.next/standalone ./
 USER 1000
-ARG VERSION
+ARG REVISION
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
-    SENTRY_RELEASE=lume-cellar@$VERSION
+    SENTRY_RELEASE=$REVISION
 EXPOSE 3000
 # Kubernetes sets HOSTNAME to the pod's name, over the image's, and server.js binds to it.
 CMD ["sh", "-c", "HOSTNAME=0.0.0.0 exec node server.js"]

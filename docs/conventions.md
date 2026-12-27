@@ -92,14 +92,14 @@ review, not lint:
   `@vitest-environment`, the `Dockerfile`'s `syntax`. Generated code (`*.gen.*`) and `next-env.d.ts`,
   which Next.js writes, are left as they are.
 
-## CI and versions
+## CI
 
-As Console's: `check`, `e2e`, `commitlint` and `version` on every pull request, each a required
-check of the ruleset once it exists; a patch on every merge into the integration branch (doc-6).
+`check`, `e2e` and `commitlint` run on every pull request, and each is required to merge. A merge into an
+integration branch releases an image named by its commit (see Deploys).
 
 - `check.yml`'s `check` job runs the format check, lint, the type check, Vitest and the build;
   its `e2e` job builds the app and runs Playwright against it, on an arm64 runner
-  (`ubuntu-24.04-arm`), as Console's, for the API's arm64 image: it logs in to GHCR, starts the API
+  (`ubuntu-24.04-arm`), for the API's arm64 image: it logs in to GHCR, starts the API
   with `pnpm e2e:up` (see `patterns/testing.md`), and prints its containers' logs when a step fails.
   Both jobs install the `@cantilevr` packages from GitHub Packages with `PACKAGES_READ_TOKEN`, an
   organisation secret holding a `read:packages` token, which also pulls the API's image.
@@ -114,8 +114,7 @@ check of the ruleset once it exists; a patch on every merge into the integration
 
 ## Renovate
 
-As Console's (its `docs/conventions.md`, Renovate): `renovate.json` groups minor and patch updates
-into one pull request a week, and gives each new `@cantilevr` package version a pull request of its
+`renovate.json` groups minor and patch updates into one pull request a week, and gives each new `@cantilevr` package version a pull request of its
 own as soon as it's published; `pnpm-workspace.yaml` exempts them from pnpm's release-age wait, so
 that pull request can install it. Renovate reads them from GitHub Packages with
 `PACKAGES_READ_TOKEN`, an org secret in Mend's developer portal holding a `read:packages` token,
@@ -128,7 +127,7 @@ Console's are.
 
 | Environment | Address | Built from | API |
 |---|---|---|---|
-| Production | `cellar.lumeserve.com` | The version `canja-infra` names in `environments/production/canja-cellar/values.yaml`, an image built on a merge into the integration branch (doc-6, Versions); `main` is never built | `canja-api`'s service inside the cluster |
+| Production | `cellar.lumeserve.com` | The commit `canja-infra` names in `environments/production/canja-cellar/values.yaml`, an image built on a merge into the integration branch (doc-6, Versions); `main` is never built | `canja-api`'s service inside the cluster |
 
 - An image, Next.js's `standalone` output on Node, built by CI and pushed to GitHub's registry;
   `canja-infra` runs it on the cluster with its own Helm chart, `charts/lume-cellar`, behind the
@@ -140,35 +139,30 @@ Console's are.
   1000, which owns it, so Next.js can write its image cache, and the sitemap index's data cache, in
   `.next/cache`. It listens on port 3000 on every interface: its command sets `HOSTNAME=0.0.0.0`,
   since Kubernetes sets `HOSTNAME` to the pod's name, over the image's, and Next.js's server binds
-  to it. It carries its Sentry release, `lume-cellar@<version>`, as `SENTRY_RELEASE`, from the
-  `VERSION` build argument.
+  to it. It carries its commit's full SHA, Sentry's release, as `SENTRY_RELEASE`, from the
+  `REVISION` build argument.
 - It calls the API inside the cluster, at its service's address (`LUME_API_URL`), never through
   Cloudflare, so a page's calls stay on the cluster's network.
 - One replica: the pages are rendered per request and hold nothing between requests; only the
   sitemap index's calls to the API are kept, for an hour (see `patterns/search.md`, Sitemaps).
-- Each merge into the integration branch is a version, as Console's (doc-6, Versions): a patch on
-  every merge, 0.1.0 first, computed by `scripts/version.sh`. `version.yml` comments the version a
-  pull request releases; `release.yml`, once it merges, builds the arm64 image on an arm64 runner,
-  pushes it to `ghcr.io/cantilevr/canja-cellar` tagged with the version and the commit SHA, and only
-  then tags the merge commit `v<version>` with a GitHub release, so a failed build leaves no tag.
-  Nothing runs on `main`, and nothing is written back to the repo.
-- Once released, the version is recorded where production reads it, as `canja-api`'s is (doc-6, Until
-  staging exists): `release.yml`'s `record` job, as `canja-bot` with a token for `canja-infra` alone
-  (`CANJA_BOT_CLIENT_ID`, `CANJA_BOT_PRIVATE_KEY`), runs `scripts/record-version.sh`, which sets
-  `image.tag` in `environments/production/canja-cellar/values.yaml` on `canja-infra`'s branch of the
-  same name, made from `main` if it has none, in one commit, `CANJA-<n>: record canja-cellar
-  <version>`, the task taken from the pull request's title, or on a rebuild from its head commit's
-  subject. A push that loses a race fetches again and retries; a version already recorded, or older
-  than the one recorded (a failed run re-run after a later merge), commits nothing. A failed build
-  records nothing.
+- `release.yml` runs when a pull request merges into an integration branch. It builds the arm64 image on
+  an arm64 runner and pushes it to `ghcr.io/cantilevr/canja-cellar`, tagged with the commit's full SHA;
+  an image already there under the commit isn't built again. Nothing runs on `main`, and nothing is
+  written back to the repo.
+- It then records the SHA where production reads it (doc-6, Until staging exists): its `record` job, as
+  `canja-bot` with a token for `canja-infra` alone (`CANJA_BOT_CLIENT_ID`, `CANJA_BOT_PRIVATE_KEY`), runs
+  `scripts/record-version.sh`, which sets `image.tag`, quoted, in
+  `environments/production/canja-cellar/values.yaml` on `canja-infra`'s branch of the same name, made
+  from its `main` if missing, in one commit, `CANJA-<n>: record canja-cellar <short SHA>`, the task taken
+  from the pull request's title, or on a rebuild from its head commit's subject. A push that loses a race
+  fetches again and retries. A failed build records nothing.
+- It records only while the commit is still the head of its integration branch
+  (`scripts/still-head.sh`); otherwise it says so, changes nothing and succeeds. Runs wait for each
+  other, one at a time.
 - After an integration branch rebases onto `main` (doc-6, Tasks with no milestone), its head has no
-  release. A rebuild is as Console's (its `docs/conventions.md`, Deploys): `release.yml` run by hand,
-  given the branch, releases its head as a merge would, with the notes "Rebuild of <branch> at
-  <short sha> (patch)", and records it the same way. It refuses `main`, `refs/…`, a task branch, a
-  Renovate branch, a branch that doesn't exist, and a head already tagged `v…`:
-  `scripts/rebuild-target.sh` decides, before the commit is checked out, which commit it releases or
-  why it refuses. A failed run is recovered with "Re-run failed jobs". GitHub runs a workflow by hand
-  only once it's on the default branch, so the first rebuild waits for `main`'s first fast-forward.
+  image. A rebuild, `release.yml` run by hand and given the branch, releases its head as a merge would.
+  It takes only an integration branch that exists (`<a>/<b>`, not `main`, a `refs/` name, a task branch or
+  a Renovate branch), which `scripts/rebuild-target.sh` checks:
 
   ```sh
   gh workflow run release.yml -f branch=<integration branch>
@@ -187,9 +181,8 @@ environment is read on the server when it starts, never built in.
 | `SENTRY_ENVIRONMENT` | `production` |
 | `LUME_TEST_FAILURES` | `1` in the end-to-end tests alone, which turns on `/fail` (see `patterns/testing.md`); unset everywhere else |
 
-- **Sentry's release** is the image's version, prefixed `lume-cellar@` (`lume-cellar@0.1.0`), built in
-  as `SENTRY_RELEASE`, since it's known when the image is built. Sentry's releases are shared by the
-  organisation's projects, and canja-site's versions are numbered as canja-cellar's.
+- **Sentry's release** is the full SHA of the image's commit, built in as `SENTRY_RELEASE`, since it's
+  known when the image is built.
 - **The browser's Sentry** gets the DSN, the environment and the release from the root layout, which
   reads them on the server and hands them to `SentryInit`, a Client Component, as props, so no
   `NEXT_PUBLIC_` variable is needed. The CSP's `connect-src` names the DSN's origin. Both are read
