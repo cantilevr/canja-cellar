@@ -1,4 +1,4 @@
-import { listSellerWines } from "@cantilevr/lume-api-client";
+import { listSellerWines } from "@cantilevr/canja-api-client";
 import { uncached } from "@/platform/api/client";
 
 // The API's largest page.

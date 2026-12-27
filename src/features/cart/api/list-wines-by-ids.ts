@@ -1,4 +1,4 @@
-import { isRefusal, listSellerWines } from "@cantilevr/lume-api-client";
+import { isRefusal, listSellerWines } from "@cantilevr/canja-api-client";
 import type { CartWine } from "@/features/cart/model/cart";
 import { uncached } from "@/platform/api/client";
 import type { Language } from "@/platform/i18n/language";

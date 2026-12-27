@@ -87,7 +87,7 @@ A feature holds what it needs, each part in a folder of its own when it has one:
   features' exported ones, with no HTML elements and no `className` or `style`, as in Console (see
   `conventions.md`, Rules lint enforces). `ui/` takes every value from `canja-tokens`: its variables,
   set on `:root` outside Tailwind's layers, which Tailwind's utilities read; the breakpoints, from its
-  Tailwind plugin, `@plugin "@cantilevr/lume-tokens/tailwind"` in `ui/index.css`, since Tailwind
+  Tailwind plugin, `@plugin "@cantilevr/canja-tokens/tailwind"` in `ui/index.css`, since Tailwind
   writes `md:` when it compiles and reads no variable there; and an image's `sizes`, from its
   TypeScript module, `(min-width: ${breakpoint.md})`. The root layout's `<html>` and `<body>` come
   from `ui/`'s `Document`.

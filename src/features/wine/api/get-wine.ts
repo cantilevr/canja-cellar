@@ -1,4 +1,4 @@
-import { getSellerWine, isRefusal, schemas } from "@cantilevr/lume-api-client";
+import { getSellerWine, isRefusal, schemas } from "@cantilevr/canja-api-client";
 import { cache } from "react";
 import type { Wine } from "@/features/wine/model/wine";
 import { uncached } from "@/platform/api/client";

@@ -1,4 +1,4 @@
-import type { SellerResponse } from "@cantilevr/lume-api-client";
+import type { SellerResponse } from "@cantilevr/canja-api-client";
 
 const noFilters = { producers: [], regions: [], grapes: [] };
 

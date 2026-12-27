@@ -1,4 +1,4 @@
-import { getSeller as getSellerResponse, isRefusal } from "@cantilevr/lume-api-client";
+import { getSeller as getSellerResponse, isRefusal } from "@cantilevr/canja-api-client";
 import { cache } from "react";
 import type { Seller } from "@/features/shop/model/seller";
 import { uncached } from "@/platform/api/client";

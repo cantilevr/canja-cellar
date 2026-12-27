@@ -1,4 +1,4 @@
-import { schemas } from "@cantilevr/lume-api-client";
+import { schemas } from "@cantilevr/canja-api-client";
 import { type Language, languageNamed } from "./language";
 
 const ADDRESS_HEADER = "x-lume-address";

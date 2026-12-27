@@ -1,4 +1,4 @@
-import { breakpoint } from "@cantilevr/lume-tokens";
+import { breakpoint } from "@cantilevr/canja-tokens";
 import { BottleWine } from "lucide-react";
 import Image from "next/image";
 

@@ -1,4 +1,4 @@
-import { color } from "@cantilevr/lume-tokens";
+import { color } from "@cantilevr/canja-tokens";
 import sharp from "sharp";
 import { reportFailure } from "@/platform/observability/failure";
 

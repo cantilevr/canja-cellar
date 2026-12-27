@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { breakpoint } from "@cantilevr/lume-tokens";
+import { breakpoint } from "@cantilevr/canja-tokens";
 import { answer, api, API_URL, refuse, useApi } from "@test/api";
 import { aSeller, noFilters } from "@test/builders/seller";
 import { aPublicWine, aWinePage } from "@test/builders/wine";
