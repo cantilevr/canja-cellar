@@ -114,14 +114,14 @@ integration branch releases an image named by its commit (see Deploys).
 
 ## Renovate
 
-`renovate.json` groups minor and patch updates into one pull request a week, and gives each new `@cantilevr` package version a pull request of its
-own as soon as it's published; `pnpm-workspace.yaml` exempts them from pnpm's release-age wait, so
-that pull request can install it. Renovate reads them from GitHub Packages with
-`PACKAGES_READ_TOKEN`, an org secret in Mend's developer portal holding a `read:packages` token,
-named in `renovate.json`'s `hostRules`. A regex manager updates the commitlint version pinned in
-`.githooks/` and the workflows. A pull request that changes `renovate.json` also runs
-`renovate-config-validator`. shadcn's components, copied into `src/ui/`, are updated by hand, as
-Console's are.
+`renovate.json` groups minor and patch updates into one pull request a week, and gives each new
+`@cantilevr` package version a pull request of its own as soon as it's published;
+`pnpm-workspace.yaml` exempts them from pnpm's release-age wait, so that pull request can install
+it. Renovate reads them from GitHub Packages with `PACKAGES_READ_TOKEN`, an org secret in Mend's
+developer portal holding a `read:packages` token, named in `renovate.json`'s `hostRules`. A regex
+manager updates the commitlint version pinned in `.githooks/` and the workflows. A pull request that
+changes `renovate.json` also runs `renovate-config-validator`. shadcn's components, copied into
+`src/ui/`, are updated by hand, as Console's are.
 
 ## Deploys
 
