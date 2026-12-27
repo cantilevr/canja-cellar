@@ -8,7 +8,7 @@ type Props = {
 };
 
 export default async function Fail({ searchParams }: Props) {
-  if (process.env.LUME_TEST_FAILURES !== "1") notFound();
+  if (process.env.CANJA_TEST_FAILURES !== "1") notFound();
   if ((await searchParams).in === "browser") return <BrowserFailure />;
 
   const id = (await headers()).get(REQUEST_ID_HEADER);

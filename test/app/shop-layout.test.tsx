@@ -154,7 +154,7 @@ function aLine(line: Partial<Line> = {}): Line {
 }
 
 function cartCookie(lines: Line[]) {
-  return `lume_cart=${cookieValueOf(lines)}`;
+  return `canja_cart=${cookieValueOf(lines)}`;
 }
 
 function published(wines: PublicWineResponse[], seller = aSeller()) {
@@ -319,7 +319,7 @@ describe("the header's cart", () => {
 });
 
 describe("a seller's footer", () => {
-  it("links lume's site and its privacy policy, and says alcohol isn't sold to minors", async () => {
+  it("links Canja's site and its privacy policy, and says alcohol isn't sold to minors", async () => {
     api.use(answer("/cellar/sellers/casa-ferreira", aSeller({ languages: ["pt"] })));
 
     await openSellerPage("casa-ferreira");
@@ -336,7 +336,7 @@ describe("a seller's footer", () => {
     );
   });
 
-  it("is in English, and links lume's English pages, on an English page", async () => {
+  it("is in English, and links Canja's English pages, on an English page", async () => {
     api.use(answer("/cellar/sellers/quinta-x", aSeller({ languages: ["pt", "en"] })));
 
     await openSellerPage("quinta-x", "en");

@@ -21,9 +21,9 @@ export default defineConfig({
       command: "rm -rf .next/standalone/.next/cache/fetch-cache && pnpm start",
       env: {
         PORT: String(PORT),
-        LUME_API_URL: API_URL,
+        CANJA_API_URL: API_URL,
         SITE_URL: `http://localhost:${PORT}`,
-        LUME_TEST_FAILURES: "1",
+        CANJA_TEST_FAILURES: "1",
         SENTRY_DSN: `http://public@localhost:${SENTRY_PORT}/1`,
         SENTRY_ENVIRONMENT: "test",
         SENTRY_RELEASE: "test-commit",

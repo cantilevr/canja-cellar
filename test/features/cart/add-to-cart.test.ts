@@ -18,7 +18,7 @@ vi.mock("next/cache", () => ({ refresh }));
 vi.mock("next/headers", () => ({
   cookies: async () => ({
     get: (name: string) =>
-      name === "lume_cart" && jar.value !== undefined ? { name, value: jar.value } : undefined,
+      name === "canja_cart" && jar.value !== undefined ? { name, value: jar.value } : undefined,
     set: (name: string, value: string, options: Record<string, unknown>) => {
       jar.set.push({ name, value, options });
     },
@@ -94,7 +94,7 @@ describe("adding a format", () => {
     await addToCart("quinta-x", { wineId: CRASTO, volumeMl: 750, units: 1 }, 1);
 
     expect(jar.set[0]).toMatchObject({
-      name: "lume_cart",
+      name: "canja_cart",
       options: {
         path: "/quinta-x",
         maxAge: 30 * 24 * 60 * 60,

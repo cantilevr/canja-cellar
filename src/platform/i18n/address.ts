@@ -1,9 +1,9 @@
 import { schemas } from "@cantilevr/canja-api-client";
 import { type Language, languageNamed } from "./language";
 
-const ADDRESS_HEADER = "x-lume-address";
+const ADDRESS_HEADER = "x-canja-address";
 
-const URL_HEADER = "x-lume-url";
+const URL_HEADER = "x-canja-url";
 
 function addressOf(
   pathname: string,

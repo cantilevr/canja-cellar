@@ -124,7 +124,7 @@ test("Send on WhatsApp opens the seller's chat with the order, and the cart stay
   await page.getByRole("button", { name: "Adicionar ao carrinho" }).click();
   await expect(page.getByRole("status")).toHaveText("Adicionado");
   await page.goto(`/${seller.address}/cart`);
-  const cookie = async () => (await context.cookies()).find(({ name }) => name === "lume_cart");
+  const cookie = async () => (await context.cookies()).find(({ name }) => name === "canja_cart");
   const before = await cookie();
 
   const [whatsApp] = await Promise.all([
@@ -181,11 +181,11 @@ test("a line's quantity changes on the cart, and its price, the total and the he
   await expect(line).toHaveText(/1 × 18,50\s€18,50\s€/);
 
   // As another tab emptying the cart: the change doesn't add the line again.
-  await context.clearCookies({ name: "lume_cart" });
+  await context.clearCookies({ name: "canja_cart" });
   await line.getByRole("button", { name: "Mais um" }).click();
 
   await expect(page.getByRole("heading", { name: "O carrinho está vazio" })).toBeVisible();
-  expect((await context.cookies()).find(({ name }) => name === "lume_cart")).toBeUndefined();
+  expect((await context.cookies()).find(({ name }) => name === "canja_cart")).toBeUndefined();
 });
 
 test("Send right after typing a quantity opens nothing, then the order with it", async ({
@@ -279,7 +279,7 @@ test('"Empty the cart" empties it without asking, and Remove of a line another t
   await page.getByRole("button", { name: "Adicionar ao carrinho" }).click();
   await expect(page.getByRole("status")).toHaveText("Adicionado");
   await page.goto(`/${seller.address}/cart`);
-  const cookie = async () => (await context.cookies()).find(({ name }) => name === "lume_cart");
+  const cookie = async () => (await context.cookies()).find(({ name }) => name === "canja_cart");
 
   await page.getByRole("button", { name: "Esvaziar o carrinho" }).click();
 
@@ -294,7 +294,7 @@ test('"Empty the cart" empties it without asking, and Remove of a line another t
   await page.getByRole("button", { name: "Adicionar ao carrinho" }).click();
   await expect(page.getByRole("status")).toHaveText("Adicionado");
   await page.goto(`/${seller.address}/cart`);
-  await context.clearCookies({ name: "lume_cart" });
+  await context.clearCookies({ name: "canja_cart" });
   await page.getByRole("button", { name: "Remover" }).click();
 
   await expect(page.getByRole("heading", { name: "O carrinho está vazio" })).toBeVisible();

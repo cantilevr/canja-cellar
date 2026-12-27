@@ -7,7 +7,7 @@ afterEach(() => {
 
 describe("/fail", () => {
   it("is not found unless the tests turn it on", async () => {
-    vi.stubEnv("LUME_TEST_FAILURES", undefined);
+    vi.stubEnv("CANJA_TEST_FAILURES", undefined);
 
     await expect(Fail({ searchParams: Promise.resolve({}) })).rejects.toMatchObject({
       digest: "NEXT_HTTP_ERROR_FALLBACK;404",

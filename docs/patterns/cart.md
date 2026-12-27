@@ -22,7 +22,7 @@ sequenceDiagram
   W-->>B: the message ready to send, which the buyer can still edit
 ```
 
-- **One cart per seller,** in a cookie, `lume_cart`, with `Path=/{address}`, so each seller's cart is
+- **One cart per seller,** in a cookie, `canja_cart`, with `Path=/{address}`, so each seller's cart is
   its own and only its pages read it. It holds lines, a wine by its id, a format by its size and
   units, and a quantity, nothing else, for 30 days from the last change. A format has no id: a wine's
   formats are told apart by their size and units, so a seller who changes a format's size drops it from

@@ -56,7 +56,7 @@ what canja-cellar's layout changes (see `patterns/layout.md`):
 - **Imports:** one sorted block (`simple-import-sort`), and never `..`, in tests and config files too
   (`no-restricted-imports`, and `no-restricted-syntax` for `import()`). `./` reaches the same folder,
   and may reach one below it; anywhere else goes by alias, `@/` for `src/` and `@test/` for `test/`.
-  Lint requires `./` within one folder in `src/`, except in `ui/` (`lume/no-alias-within-folder`).
+  Lint requires `./` within one folder in `src/`, except in `ui/` (`canja/no-alias-within-folder`).
 - **TypeScript:** `type`, never `interface`, except to augment a library's types, as
   `app/i18n.ts` does next-intl's `AppConfig`; no `enum`; no `any`; no `!`; exhaustive
   `switch`es; nothing a library marks deprecated (typescript-eslint).
@@ -141,7 +141,7 @@ changes `renovate.json` also runs `renovate-config-validator`. shadcn's componen
   since Kubernetes sets `HOSTNAME` to the pod's name, over the image's, and Next.js's server binds
   to it. It carries its commit's full SHA, Sentry's release, as `SENTRY_RELEASE`, from the
   `REVISION` build argument.
-- It calls the API inside the cluster, at its service's address (`LUME_API_URL`), never through
+- It calls the API inside the cluster, at its service's address (`CANJA_API_URL`), never through
   Cloudflare, so a page's calls stay on the cluster's network.
 - One replica: the pages are rendered per request and hold nothing between requests; only the
   sitemap index's calls to the API are kept, for an hour (see `patterns/search.md`, Sitemaps).
@@ -175,11 +175,11 @@ environment is read on the server when it starts, never built in.
 
 | Setting | Holds |
 |---|---|
-| `LUME_API_URL` | The API's service inside the cluster |
+| `CANJA_API_URL` | The API's service inside the cluster |
 | `SITE_URL` | The address pages are served at, `https://cellar.lumeserve.com`, for canonical addresses, sitemaps and `og:image` |
 | `SENTRY_DSN` | canja-cellar's Sentry project's DSN; without one, Sentry doesn't start. With one that isn't a DSN (an address with the project's key and, last in its path, its id), Sentry doesn't start either, and `instrumentation.ts` writes an error line saying so |
 | `SENTRY_ENVIRONMENT` | `production` |
-| `LUME_TEST_FAILURES` | `1` in the end-to-end tests alone, which turns on `/fail` (see `patterns/testing.md`); unset everywhere else |
+| `CANJA_TEST_FAILURES` | `1` in the end-to-end tests alone, which turns on `/fail` (see `patterns/testing.md`); unset everywhere else |
 
 - **Sentry's release** is the full SHA of the image's commit, built in as `SENTRY_RELEASE`, since it's
   known when the image is built.

@@ -9,7 +9,7 @@ are only ever in the seller's languages.
 | Moment | Language asked |
 |---|---|
 | `?lang=pt` or `?lang=en` in the address | That one. Another value is ignored, as if there were none |
-| A `lume_lang` cookie | That one |
+| A `canja_lang` cookie | That one |
 | Otherwise | The first of `Accept-Language`'s languages, by its `q`, that's Portuguese or English in any region; otherwise Portuguese |
 
 **The page's language** is the language asked when the seller has it, otherwise the seller's main
@@ -32,7 +32,7 @@ not-found and error pages, are in the language asked.
   the browser's address, which `LanguageChoice` reads (see `layout.md`).
   They're plain links, not Next.js's `Link`: a prefetch would follow one, and keep a language the
   buyer didn't choose, and a full load is what changes `<html lang>`. The proxy, seeing `choose=1`,
-  sets `lume_lang` to that language for 6 months, and redirects, 307, to the address without
+  sets `canja_lang` to that language for 6 months, and redirects, 307, to the address without
   `choose`. With no `?lang=`, or one naming neither language, it still drops `choose`, and sets no
   cookie. The cookie is `Path=/`, `Max-Age` 180 days, `HttpOnly`, as only the server reads it,
   `Secure` and `SameSite=Lax`, so it's sent when a buyer arrives from a link in WhatsApp. That's the
@@ -59,4 +59,4 @@ not-found and error pages, are in the language asked.
 - **Alcohol** comes in tenths of a percent, `135`, and shows through `Intl.NumberFormat` with one
   decimal at most: "13,5%" in Portuguese, "13.5%" in English, "14%" for `140`.
 - **Both cookies are needed for what the buyer asked,** the language they chose and the cart, so they
-  need no consent (doc-20): `lume_lang` for 6 months, `lume_cart` for 30 days.
+  need no consent (doc-20): `canja_lang` for 6 months, `canja_cart` for 30 days.

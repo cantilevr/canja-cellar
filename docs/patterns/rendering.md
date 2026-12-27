@@ -24,7 +24,7 @@ sequenceDiagram
   keeps none. Next.js's static files, under `/_next/static/`, are cached for a year, since their names
   change with their content.
 - **Calls go through a feature's `api/`,** one file per endpoint, made with
-  `@cantilevr/canja-api-client` as `platform/api/` configures it, with `LUME_API_URL`, each in the
+  `@cantilevr/canja-api-client` as `platform/api/` configures it, with `CANJA_API_URL`, each in the
   page's language (see `language.md`). The seller's call is the exception: its answer holds nothing in
   a language, and decides the page's, so it's asked in none. It's made once per request and shared by
   `app/i18n.ts`, the layout and the page, with React's `cache`. An action's `listWinesByIds`,

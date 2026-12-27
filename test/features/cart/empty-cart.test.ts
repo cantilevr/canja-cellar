@@ -26,7 +26,7 @@ describe("emptying the cart", () => {
     await emptyCart("quinta-x");
 
     expect(jar.deleted).toEqual([
-      { name: "lume_cart", path: "/quinta-x", httpOnly: true, secure: true, sameSite: "lax" },
+      { name: "canja_cart", path: "/quinta-x", httpOnly: true, secure: true, sameSite: "lax" },
     ]);
   });
 

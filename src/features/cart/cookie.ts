@@ -1,4 +1,4 @@
-const COOKIE_NAME = "lume_cart";
+const COOKIE_NAME = "canja_cart";
 
 const THIRTY_DAYS = 30 * 24 * 60 * 60;
 

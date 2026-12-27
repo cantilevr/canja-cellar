@@ -14,7 +14,7 @@ vi.mock("next/server", async (original) => ({
 
 useApi();
 
-const SITE = "https://cellar.lume.test";
+const SITE = "https://cellar.canja.test";
 
 beforeEach(() => vi.stubEnv("SITE_URL", SITE));
 
