@@ -130,7 +130,7 @@ changes `renovate.json` also runs `renovate-config-validator`. shadcn's componen
 | Production | `garrafeira.canja.pt` | The commit `canja-infra` names in `environments/production/canja-cellar/values.yaml`, an image built on a merge into the integration branch (doc-6, Versions); `main` is never built | `canja-api`'s service inside the cluster |
 
 - An image, Next.js's `standalone` output on Node, built by CI and pushed to GitHub's registry;
-  `canja-infra` runs it on the cluster with its own Helm chart, `charts/lume-cellar`, behind the
+  `canja-infra` runs it on the cluster with its own Helm chart, `charts/canja-cellar`, behind the
   Cloudflare Tunnel, as it does the API.
 - The `Dockerfile` installs and builds inside Docker, on `node:26-slim`, with pnpm from Corepack as
   `package.json` names it; Node 26 ships no Corepack, so the `Dockerfile` installs it from npm, at a
