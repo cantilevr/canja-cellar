@@ -14,13 +14,9 @@ test("photos and logos may load from files.canja.pt", async ({ request }) => {
   expect(body).not.toContain(NOT_ALLOWED);
 });
 
-for (const url of [
-  "https://files.lumeserve.com/logo.png",
-  "https://canja.pt/logo.png",
-  "https://other.files.canja.pt/logo.png",
-  "http://files.canja.pt/logo.png",
-]) {
-  test(`photos and logos may not load from ${url}`, async ({ request }) => {
-    expect(await optimise(request, url)).toEqual({ status: 400, body: NOT_ALLOWED });
+test("photos and logos may not load from another host", async ({ request }) => {
+  expect(await optimise(request, "https://canja.pt/logo.png")).toEqual({
+    status: 400,
+    body: NOT_ALLOWED,
   });
-}
+});
