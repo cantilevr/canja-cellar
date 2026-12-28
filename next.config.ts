@@ -7,7 +7,7 @@ const config: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   images: {
-    remotePatterns: [new URL("https://files.lumeserve.com/**")],
+    remotePatterns: [new URL("https://files.canja.pt/**")],
     // One format, since Cloudflare's cache doesn't vary by Accept (see patterns/rendering.md).
     formats: ["image/webp"],
     // 30 days, as Cloudflare's cache rule for /_next/image keeps them; a replaced photo has a new key.

@@ -1,7 +1,7 @@
 {
   "wines": "Vinhos",
   "contact": "Contactar por WhatsApp",
-  "contactMessage": "Olá {seller}, vi os vossos vinhos no lume.",
+  "contactMessage": "Olá {seller}, vi os vossos vinhos na Canja.",
   "emptyTitle": "Ainda sem vinhos",
   "emptyBody": "{seller} ainda não publicou vinhos.",
   "producer": "Produtor",

@@ -106,4 +106,4 @@ of `WineCard`s that loads more as the buyer scrolls, and `SiteFooter`.
 | `emptyTitle` | No wines here yet | Ainda sem vinhos |
 | `emptyBody` | {seller} hasn't published any wines yet. | {seller} ainda não publicou vinhos. |
 | `noMatch` | No wines match these filters. | Nenhum vinho corresponde a estes filtros. |
-| `contactMessage`, in the seller's language | Hello {seller}, I saw your wines on lume. | Olá {seller}, vi os vossos vinhos no lume. |
+| `contactMessage`, in the seller's language | Hello {seller}, I saw your wines on Canja. | Olá {seller}, vi os vossos vinhos na Canja. |

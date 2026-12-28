@@ -1,7 +1,7 @@
 # canja-cellar
 
 Cellar's public catalogues: the link a wine seller shares with buyers, at
-`cellar.lumeserve.com/<seller>`, in React and Next.js. What Cellar does is in `canja-backlog` (the
+`garrafeira.canja.pt/<seller>`, in React and Next.js. What Cellar does is in `canja-backlog` (the
 Cellar document); this repo holds its code and its own docs, under `docs/`.
 
 - Node 26 and pnpm, as `package.json` names them.

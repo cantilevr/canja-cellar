@@ -76,7 +76,7 @@ async function openSellerPage(
 
 describe("a seller's header", () => {
   it("shows the seller's logo and name", async () => {
-    const logoUrl = "https://files.lumeserve.com/accounts/1/logo.png";
+    const logoUrl = "https://files.canja.pt/accounts/1/logo.png";
     api.use(answer("/cellar/sellers/casa-ferreira", aSeller({ logoUrl })));
 
     await openSellerPage("casa-ferreira");
@@ -325,11 +325,11 @@ describe("a seller's footer", () => {
     await openSellerPage("casa-ferreira");
 
     const footer = screen.getByRole("contentinfo");
-    expect(screen.getByRole("link", { name: "Feito com lume" }).getAttribute("href")).toBe(
-      "https://lumeserve.com/pt/",
+    expect(screen.getByRole("link", { name: "Feito com Canja" }).getAttribute("href")).toBe(
+      "https://canja.pt/pt/",
     );
     expect(screen.getByRole("link", { name: "Privacidade" }).getAttribute("href")).toBe(
-      "https://lumeserve.com/pt/privacy",
+      "https://canja.pt/pt/privacy",
     );
     expect(footer.textContent).toContain(
       "Não é permitida a venda de bebidas alcoólicas a menores de 18 anos.",
@@ -341,11 +341,11 @@ describe("a seller's footer", () => {
 
     await openSellerPage("quinta-x", "en");
 
-    expect(screen.getByRole("link", { name: "Made with lume" }).getAttribute("href")).toBe(
-      "https://lumeserve.com/en/",
+    expect(screen.getByRole("link", { name: "Made with Canja" }).getAttribute("href")).toBe(
+      "https://canja.pt/en/",
     );
     expect(screen.getByRole("link", { name: "Privacy" }).getAttribute("href")).toBe(
-      "https://lumeserve.com/en/privacy",
+      "https://canja.pt/en/privacy",
     );
     expect(screen.getByRole("contentinfo").textContent).toContain(
       "Alcoholic drinks are not sold to anyone under 18.",
