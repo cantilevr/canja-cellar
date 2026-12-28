@@ -42,8 +42,8 @@ const crasto = aPublicWine({
   grapes: ["Touriga Nacional", "Touriga Franca"],
   alcohol: 135,
   notes: "Fruta vermelha madura.",
-  photoUrl: "https://files.lumeserve.com/accounts/1/wines/a/photo.jpg",
-  sheetUrl: "https://files.lumeserve.com/accounts/1/wines/a/sheet.pdf",
+  photoUrl: "https://files.canja.pt/accounts/1/wines/a/photo.jpg",
+  sheetUrl: "https://files.canja.pt/accounts/1/wines/a/sheet.pdf",
   offers: [
     { units: 1, volumeMl: 750, price: { cents: 1850, currency: "EUR" } },
     { units: 1, volumeMl: 1500, price: { cents: 4200, currency: "EUR" } },
@@ -567,7 +567,7 @@ describe("the structured data", () => {
     api.use(
       answer(
         "/cellar/sellers/casa-ferreira",
-        aSeller({ logoUrl: "https://files.lumeserve.com/logo.png" }),
+        aSeller({ logoUrl: "https://files.canja.pt/logo.png" }),
       ),
       answer(WINE_PATH, { ...crasto, photoUrl: null }),
     );
@@ -675,7 +675,7 @@ describe("the canonical address", () => {
 });
 
 describe("the link preview's tags", () => {
-  const logoUrl = "https://files.lumeserve.com/accounts/1/logo.png";
+  const logoUrl = "https://files.canja.pt/accounts/1/logo.png";
 
   async function openGraphOf(
     seller: Parameters<typeof aSeller>[0],

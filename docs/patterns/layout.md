@@ -106,14 +106,14 @@ A feature holds what it needs, each part in a folder of its own when it has one:
   pages, wider. Controls are 44px high on touch and 36px with a mouse, as in Console: `ui/`'s
   controls take `--control-height`, which canja-tokens sets to 44px under `(pointer: coarse)`, with no
   JavaScript.
-- The seller leads: their logo and name head every page. The footer is small: "Made with lume",
-  linking to Canja's site, `https://lumeserve.com/pt/` or `/en/`; "Privacy", linking to Canja's privacy
-  policy, `https://lumeserve.com/pt/privacy` or `/en/privacy`, each in the page's language; and the
+- The seller leads: their logo and name head every page. The footer is small: "Made with Canja",
+  linking to Canja's site, `https://canja.pt/pt/` or `/en/`; "Privacy", linking to Canja's privacy
+  policy, `https://canja.pt/pt/privacy` or `/en/privacy`, each in the page's language; and the
   legal notice that alcohol isn't sold to minors.
 
 | In `ui/` | For |
 |---|---|
-| `SiteHeader`, `SiteFooter` | The bar on every page: the seller's identity on the left, the cart and, when the seller has two languages, the language on the right; the footer with "Made with lume", "Privacy" and the notice on minors. The cart is a link to `/{address}/cart`, keeping `?lang=`, styled as an outline button, lucide's `ShoppingCart` alone on phones and "Cart" beside it from `md`, with a badge of the count, hidden from screen readers, "99+" above 99, and none at 0 or when it can't be read; its name says the count as the badge shows it, "Cart, 6", "Cart, 99+", so the visible text is in the name (WCAG 2.5.3), or "Cart" alone without one. There's none for a seller without WhatsApp |
+| `SiteHeader`, `SiteFooter` | The bar on every page: the seller's identity on the left, the cart and, when the seller has two languages, the language on the right; the footer with "Made with Canja", "Privacy" and the notice on minors. The cart is a link to `/{address}/cart`, keeping `?lang=`, styled as an outline button, lucide's `ShoppingCart` alone on phones and "Cart" beside it from `md`, with a badge of the count, hidden from screen readers, "99+" above 99, and none at 0 or when it can't be read; its name says the count as the badge shows it, "Cart, 6", "Cart, 99+", so the visible text is in the name (WCAG 2.5.3), or "Cart" alone without one. There's none for a seller without WhatsApp |
 | `LanguageSwitch` | The page's languages as plain links in a `<nav>`, `rel="nofollow"`, the page's own marked with `aria-current`, `--control-height` high: the header's `PT` and `EN` (see `language.md`) |
 | `ShopPage` | A seller's page: the header, the page's own content in the column, Tailwind's own `max-w-6xl` as the design has it, not a canja-tokens value, and the footer at the bottom |
 | `SellerMark` | The seller's logo, through `next/image`, or their initials without one, as Console's `initialsOf` makes them; drawn on the server, so it shows without JavaScript, which shadcn's `Avatar` needs |
@@ -157,7 +157,7 @@ A feature holds what it needs, each part in a folder of its own when it has one:
 | `cart` | Cart | Carrinho |
 | `cartLink`, the cart's name with something in it, `{count}` as the badge shows it | Cart, {count} | Carrinho, {count} |
 | `language`, the switch's label | Language | Idioma |
-| `madeWith` | Made with lume | Feito com lume |
+| `madeWith` | Made with Canja | Feito com Canja |
 | `privacy` | Privacy | Privacidade |
 | `minors` | Alcoholic drinks are not sold to anyone under 18. | Não é permitida a venda de bebidas alcoólicas a menores de 18 anos. |
 | `decrease`, the stepper's minus | One less | Menos um |

@@ -6,7 +6,7 @@ shows a preview.
 - **Indexed:** `robots.txt` allows everything, and each page answers without `noindex`, except the
   cart, the error page and the not-found pages, which say `noindex`.
 - **One address per page and language:** each language has its own address, `?lang=pt` or
-  `?lang=en`, which is that page's canonical address: `cellar.lumeserve.com/quinta-x?lang=pt` and
+  `?lang=en`, which is that page's canonical address: `garrafeira.canja.pt/quinta-x?lang=pt` and
   `.../quinta-x?lang=en`. A seller with two languages has each page name both as `hreflang`
   alternates, `pt` and `en`, and the plain address, which follows the buyer's cookie and browser, as
   `x-default`. A seller with one language has no alternates, and its pages' canonical address is the
@@ -63,7 +63,7 @@ shows a preview.
 - **A catalogue's preview image** is the same, `opengraph-image.tsx` in `(shop)`: the seller's logo,
   fitted whole, 1200 × 630; a seller with no logo has no `og:image`.
 - **Drawn with `sharp`,** in `platform/preview/`: the photo or logo, in any format, is read from
-  `files.lumeserve.com`, uncached and given 10 seconds as an API call is, shrunk to fit 1200 × 630,
+  `files.canja.pt`, uncached and given 10 seconds as an API call is, shrunk to fit 1200 × 630,
   and put on the muted background, written as a palette PNG, near 100 KB for a photo, under what
   chat apps take. Not Next.js's `ImageResponse`, which would decode the image a second time and write
   a full-colour PNG of 400 to 500 KB. `sharp` is a dependency of canja-cellar's own, at the version
@@ -95,7 +95,7 @@ A wine's page carries schema.org `Product` as JSON-LD, built by `wine`'s `produc
 
 - **`name`:** the full name, the producer, name and vintage, as the title has it; **`brand`:** a
   `Brand` named after the producer.
-- **`image`:** the wine's photo, its address on `files.lumeserve.com`; a wine without one has no
+- **`image`:** the wine's photo, its address on `files.canja.pt`; a wine without one has no
   `image`, not the seller's logo, which isn't the wine.
 - **`offers`:** an `Offer` per format, with `price` in euros, VAT included (`"18.50"`), and
   `priceCurrency` `EUR`; the bottles in it as its `eligibleQuantity`, a `QuantitativeValue` in

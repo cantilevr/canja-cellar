@@ -37,7 +37,7 @@ const crasto = aPublicWine({
   producer: "Quinta do Crasto",
   name: "Crasto Superior",
   vintage: 2020,
-  photoUrl: "https://files.lumeserve.com/accounts/1/wines/a/photo.jpg",
+  photoUrl: "https://files.canja.pt/accounts/1/wines/a/photo.jpg",
   offers: [bottle, magnum, caseOfSix],
 });
 

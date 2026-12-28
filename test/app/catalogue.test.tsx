@@ -60,7 +60,7 @@ describe("the seller's intro", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Casa Ferreira" })).toBeDefined();
     const contact = screen.getByRole("link", { name: "Contactar por WhatsApp" });
     expect(contact.getAttribute("href")).toBe(
-      `https://wa.me/351912345678?text=${encodeURIComponent("Olá Casa Ferreira, vi os vossos vinhos no lume.")}`,
+      `https://wa.me/351912345678?text=${encodeURIComponent("Olá Casa Ferreira, vi os vossos vinhos na Canja.")}`,
     );
     expect(contact.getAttribute("target")).toBe("_blank");
   });
@@ -73,7 +73,7 @@ describe("the seller's intro", () => {
 
     const contact = screen.getByRole("link", { name: "Contact on WhatsApp" });
     expect(new URL(contact.getAttribute("href") ?? "").searchParams.get("text")).toBe(
-      "Hello Quinta X, I saw your wines on lume.",
+      "Hello Quinta X, I saw your wines on Canja.",
     );
   });
 
@@ -114,7 +114,7 @@ describe("the wines", () => {
     expect(calls[0].language).toBe("en");
     const contact = screen.getByRole("link", { name: "Contact on WhatsApp" });
     expect(new URL(contact.getAttribute("href") ?? "").searchParams.get("text")).toBe(
-      "Olá Casa Ferreira, vi os vossos vinhos no lume.",
+      "Olá Casa Ferreira, vi os vossos vinhos na Canja.",
     );
   });
 
@@ -178,7 +178,7 @@ describe("the wines", () => {
   });
 
   it("shows a photo resized for the card, and a bottle without one", async () => {
-    const photoUrl = "https://files.lumeserve.com/accounts/1/wines/a/photo.jpg";
+    const photoUrl = "https://files.canja.pt/accounts/1/wines/a/photo.jpg";
     api.use(answer("/cellar/sellers/casa-ferreira", aSeller()));
     answerWines(
       "casa-ferreira",
@@ -202,7 +202,7 @@ describe("the wines", () => {
     const wines = Array.from({ length: 10 }, (_, i) =>
       aPublicWine({
         id: `w${i}`,
-        photoUrl: `https://files.lumeserve.com/accounts/1/wines/w${i}/photo.jpg`,
+        photoUrl: `https://files.canja.pt/accounts/1/wines/w${i}/photo.jpg`,
       }),
     );
     api.use(answer("/cellar/sellers/casa-ferreira", aSeller()));
@@ -506,7 +506,7 @@ describe("the canonical address", () => {
 });
 
 describe("the link preview's tags", () => {
-  const logoUrl = "https://files.lumeserve.com/accounts/1/logo.png";
+  const logoUrl = "https://files.canja.pt/accounts/1/logo.png";
 
   it("are the seller's name, \"Wines from {seller}\" in the page's language, and the canonical address", async () => {
     api.use(answer("/cellar/sellers/casa-ferreira", aSeller({ languages: ["pt", "en"], logoUrl })));

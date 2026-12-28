@@ -9,7 +9,7 @@ sequenceDiagram
   participant CF as Cloudflare
   participant N as canja-cellar
   participant API as canja-api, in the cluster
-  B->>CF: GET cellar.lumeserve.com/quinta-x?grape=Touriga Nacional
+  B->>CF: GET garrafeira.canja.pt/quinta-x?grape=Touriga Nacional
   CF->>N: through the tunnel
   N->>API: GET /cellar/sellers/quinta-x
   N->>API: GET /cellar/sellers/quinta-x/wines?grape=..., Accept-Language pt
@@ -63,7 +63,7 @@ sequenceDiagram
 
 - **The API's timeout,** for the server's calls, is 10 seconds: a buyer waiting longer has gone.
 - **Photos** go through Next.js's image optimiser, `next/image`, since a seller's photo can be 5 MB
-  and buyers are on phones. It fetches the original from `files.lumeserve.com` (its `remotePatterns`),
+  and buyers are on phones. It fetches the original from `files.canja.pt` (its `remotePatterns`),
   and answers each size the page asks for, as WebP only (`images.formats: ['image/webp']`), with
   Next.js's own sizes: each photo as wide as the layout draws it, at the screen's density, through
   its `sizes`: a card's half a phone's width, or 256px from `md`; a cart line's 64px; a wine's a

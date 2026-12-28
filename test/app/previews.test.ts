@@ -32,8 +32,8 @@ function logLines() {
 
 const WINE_ID = "0190a4c2-0000-7000-8000-000000000001";
 const WINE_PATH = `/cellar/sellers/casa-ferreira/wines/${WINE_ID}`;
-const PHOTO_URL = "https://files.lumeserve.com/accounts/1/wines/a/photo";
-const LOGO_URL = "https://files.lumeserve.com/accounts/1/logo";
+const PHOTO_URL = "https://files.canja.pt/accounts/1/wines/a/photo";
+const LOGO_URL = "https://files.canja.pt/accounts/1/logo";
 
 const red = { r: 200, g: 0, b: 0 };
 const blue = { r: 0, g: 0, b: 200 };

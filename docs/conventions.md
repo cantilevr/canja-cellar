@@ -127,7 +127,7 @@ changes `renovate.json` also runs `renovate-config-validator`. shadcn's componen
 
 | Environment | Address | Built from | API |
 |---|---|---|---|
-| Production | `cellar.lumeserve.com` | The commit `canja-infra` names in `environments/production/canja-cellar/values.yaml`, an image built on a merge into the integration branch (doc-6, Versions); `main` is never built | `canja-api`'s service inside the cluster |
+| Production | `garrafeira.canja.pt` | The commit `canja-infra` names in `environments/production/canja-cellar/values.yaml`, an image built on a merge into the integration branch (doc-6, Versions); `main` is never built | `canja-api`'s service inside the cluster |
 
 - An image, Next.js's `standalone` output on Node, built by CI and pushed to GitHub's registry;
   `canja-infra` runs it on the cluster with its own Helm chart, `charts/lume-cellar`, behind the
@@ -176,7 +176,7 @@ environment is read on the server when it starts, never built in.
 | Setting | Holds |
 |---|---|
 | `CANJA_API_URL` | The API's service inside the cluster |
-| `SITE_URL` | The address pages are served at, `https://cellar.lumeserve.com`, for canonical addresses, sitemaps and `og:image` |
+| `SITE_URL` | The address pages are served at, `https://garrafeira.canja.pt`, for canonical addresses, sitemaps and `og:image` |
 | `SENTRY_DSN` | canja-cellar's Sentry project's DSN; without one, Sentry doesn't start. With one that isn't a DSN (an address with the project's key and, last in its path, its id), Sentry doesn't start either, and `instrumentation.ts` writes an error line saying so |
 | `SENTRY_ENVIRONMENT` | `production` |
 | `CANJA_TEST_FAILURES` | `1` in the end-to-end tests alone, which turns on `/fail` (see `patterns/testing.md`); unset everywhere else |

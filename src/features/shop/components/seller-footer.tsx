@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { SiteFooter } from "@/ui/site-footer";
 
-const SITE = "https://lumeserve.com";
+const SITE = "https://canja.pt";
 
 function SellerFooter() {
   const t = useTranslations("shop");
